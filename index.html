@@ -36,7 +36,7 @@ main{max-width:1240px;margin:auto;padding:16px max(16px,2vw) 48px}
 @media(max-width:560px){#home .row{display:grid;max-width:340px}#home .two{grid-template-columns:1fr 1fr}#home .two button{padding:6px 8px}}
 </style>
 <dialog id="intro" aria-labelledby="it"><canvas id="hv" aria-hidden="true"></canvas><div id="home"><h2 id="it">Yesn't</h2><p>Every day, one shopkeeper has a secret rule about words. Crack it.</p>
-<div class="row"><button class="go" id="mDaily" autofocus>Play today's rule</button></div><div class="row two"><button id="mHelp">How to play</button><button id="mTale">The story</button></div></div><button id="hs">Sound on</button></dialog>
+<div class="row"><button class="go" id="mDaily" autofocus>Play today's rule</button></div><div class="row two"><button id="mHelp">How to play</button><button id="mTale">The story</button></div><p id="mY" aria-live="polite"></p></div><button id="hs">Sound on</button></dialog>
 <style>
 #daily{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow:hidden auto}
 #dwrap{max-width:680px;margin:auto;padding:10px max(12px,2vw) 32px}
@@ -49,6 +49,8 @@ main{max-width:1240px;margin:auto;padding:16px max(16px,2vw) 48px}
 #dmsg{min-height:24px;text-align:center;font-weight:600;font-size:16px;margin:8px 0}#dact{display:grid;grid-template-columns:2fr 1fr;gap:6px}#dact button{min-height:52px}#dcrack{background:var(--hot);color:light-dark(#fff,#2b1740)}
 #dexam{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:16px;margin-top:10px;text-align:center}#dexam p{font-weight:600}#dask{font:800 clamp(32px,9vw,46px)/1.1 Figtree,sans-serif;margin:8px 0 14px}#dexam div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#dexam button{min-height:56px;font-size:19px;color:#fff;border-color:transparent}#dty{background:#1f7a52}#dtn{background:#b3213a}#dexam button:hover{filter:brightness(1.12)}#dplay2[hidden],#dexam[hidden],#dcols[hidden]{display:none}
 #dres{margin-bottom:12px;background:#f3f0e8;color:#1b1a18;padding:18px;box-shadow:6px 6px 0 #0004;font:18px/1.4 "Old Standard TT",Georgia,serif;text-align:center}#dres .mast{font:700 34px/1 UnifrakturCook,Georgia,serif;border-bottom:2px solid;padding-bottom:8px;margin-bottom:12px}#dres h3{font:700 clamp(28px,6vw,38px)/1.05 "Old Standard TT",Georgia,serif;margin:0 0 8px;text-wrap:balance}#dres .rank{font-weight:700;margin-top:8px}
+#dvs{min-height:132px;margin:16px 0;font:600 16px/1.35 Figtree,sans-serif}#dvs[hidden]{display:none}#dvs p{margin:8px 0 0}#dvs .sc{display:flex;justify-content:space-between;align-items:baseline;gap:12px}#dvs .sc b{font-size:34px;line-height:1;font-weight:800;margin:0 6px;color:#1e6b45}#dvs .sc span:last-child b{color:#b3213a}#dvs .bar{display:flex;height:12px;margin-top:8px;background:#b3213a}#dvs .bar i{background:#1e6b45;border-right:2px solid #f3f0e8}#dvs small{font-size:14px;font-weight:500}
+#home #mY{margin:14px 0 0;font-size:16px;font-weight:600}#home #mY:empty{display:none}
 #dtoday{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:14px 0 0;font:600 15px/1.2 Figtree,sans-serif}#dtoday b{display:block;font-size:34px;font-weight:800;color:#b3213a}
 #dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border-block:1px solid;margin:14px 0;padding:10px 0;font:14px/1.2 Figtree,sans-serif}#dstats b{display:block;font-size:26px;font-weight:800}
 #dshare{width:100%;font-family:Figtree,sans-serif;font-size:18px;min-height:52px;border-color:#1b1a18;background:#c51f36;color:#fff}#dnext{font-size:16px;margin-top:10px}#dcopy{width:100%;height:120px;margin-top:8px;font-size:16px}
@@ -122,6 +124,11 @@ const TALES=[
 [4,"have a first letter that comes before their last letter in the alphabet",w=>w[0]<w.at(-1),"cat/goose bacon/sausage first/second boy/teacher","airport hill duet forest actor","train wolf solo tree singer"],
 [5,"have a small word for a person hiding inside: he, she, me, we, us, him or her",hid("he me we us him"),"mouse/rat time/clock sweet/salty chimney/roof","cheese house kitchen homework music","milk cabin garage study song"],
 [2,"start with a vowel (a, e, i, o or u)",rx(/^[aeiou]/),"ocean/sea apple/pear igloo/tent umbrella/raincoat","anchor eel island octopus under","boat trout beach squid below"]];
+// What the shopkeeper says about the day's score: ahead of the town, behind it, or tied.
+const VS={0:["I've told everyone I'm winning.","Somebody talked. It's usually me.","A tie! Wait until people hear."],1:["As expected.","I let them win.","A tie. How dull."],2:["I'm winning? What do they want from me?","They all know! Everyone knows!","A tie. That feels like a trap."],3:["Kevin and I are very proud.","They found me out. It was beautiful.","A tie. Like two moons."],5:["I'm winning, and I don't even care.","I'm not losing. You're all counting wrong.","It's not a tie. I'm ahead."],7:["Am I winning? I only just got here.","They beat me. I was running late.","A tie. We both ran out of time."]};
+async function score(n){try{if(location.protocol!="https:"&&!window.countTest)return;await sent;const r=await fetch("/api/count?n="+n,{cache:"no-store"}),s=await r.json();return s.ready&&s.won+s.lost?s:null}catch(e){}}
+async function versus(el,n,p){const s=await score(n);if(!s){el.hidden=true;return}const k=FOLK[p][0],pc=Math.round(s.won/(s.won+s.lost)*100);el.innerHTML=`<div class="sc"><span>Town<b>${s.won}</b></span><span><b>${s.lost}</b>${k}</span></div><div class="bar" aria-hidden="true"><i style="width:${pc}%"></i></div><p>"${VS[p][s.lost>s.won?0:s.won>s.lost?1:2]}"</p><p><small>So far today: a point for the town when someone cracks the rule, and for ${k} when they don't.</small></p>`}
+let yn=0;async function yesterday(){const n=dayNo()-1;if(yn==n||n<1)return;yn=n;const s=await score(n),k=FOLK[puzzle(n).p][0];$("mY").textContent=s?`Yesterday: Town ${s.won}, ${k} ${s.lost}`+(s.lost>s.won?`. ${k} won.`:s.won>s.lost?". The town won.":". A tie."):""}
 function dayNo(d=new Date()){return Math.max(1,Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5)+1)}
 function rng(a){a=Math.imul(a^0x9e3779b9,0x85ebca6b)>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function mix(a,f){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -202,7 +209,8 @@ let DS=dload();
 const dsave=()=>{try{localStorage.setItem("yesnt",JSON.stringify(DS))}catch(e){}},over=()=>!!DS.fin,nh=()=>DS.of.filter(x=>x=="?").length,kn=()=>FOLK[D.p][0],used=()=>DS.of.length-nh(),left=()=>MAXW-used();
 function today(){const n=dayNo();if(!D||D.n!=n)D=puzzle(n);if(DS.n!=n){DS.n=n;DS.of=[];DS.xi=0;DS.xa=null;DS.fin=0;DS.tr=0}}
 // Anonymous totals for /stats.html: one "opened", one "started" and one "finished" per browser per day.
-function count(o){try{if(location.protocol!="https:"&&!window.countTest||navigator.webdriver&&!window.countTest||localStorage.getItem("yesntme"))return;const n=dayNo(),v=o.view;delete o.view;if(localStorage.getItem("yesntopen")!=n){localStorage.setItem("yesntopen",n);o.open=1}if(!v&&!DS.tr){DS.tr=1;o.start=1;dsave()}if(!o.open&&!o.start&&!o.end)return;fetch("/api/count",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({n:v?n:D.n,...o})}).catch(()=>{})}catch(e){}}
+let sent=Promise.resolve();
+function count(o){try{if(location.protocol!="https:"&&!window.countTest||navigator.webdriver&&!window.countTest||localStorage.getItem("yesntme"))return;const n=dayNo(),v=o.view;delete o.view;if(localStorage.getItem("yesntopen")!=n){localStorage.setItem("yesntopen",n);o.open=1}if(!v&&!DS.tr){DS.tr=1;o.start=1;dsave()}if(!o.open&&!o.start&&!o.end)return;sent=fetch("/api/count",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({n:v?n:D.n,...o})}).catch(()=>{})}catch(e){}}
 function dailyLabel(){DS=dload();today();return over()?"See today's rule":DS.of.length||DS.xa?`Back to ${kn()}`:"Play today's rule"}
 const fine=()=>matchMedia("(pointer:fine)").matches;
 function openDaily(){today();seenN=DS.of.length;$("din").value="";$("dmsg").textContent="";$("dres").replaceChildren();$("daily").showModal();$("daily").scrollTop=0;dui();let k;try{k=localStorage.getItem("yesntseen");localStorage.setItem("yesntseen","1")}catch(e){}
@@ -233,8 +241,9 @@ function result(fin){
  const td=mk("div",null,"dtoday"),pl=(v,w)=>`<span><b>${v}</b>${v==1?w:w+"s"}</span>`;td.innerHTML=pl(used(),"word")+pl(nh(),"hint")+pl(DS.xi,"try").replace("trys","tries");
  const box=mk("div",null,"dstats");box.innerHTML=[[st.p,"played"],[Math.round(st.p?st.w/st.p*100:0)+"%","cracked"],[st.s,"streak"],[st.m,"best streak"]].map(a=>`<span><b>${a[0]}</b>${a[1]}</span>`).join("");
  const b=mk("button","Share result","dshare");b.onclick=async()=>{const t=shareText();try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);b.textContent="Copied. Go tell someone."}catch(e){if(e.name=="AbortError")return;if(!$("dcopy")){const a=mk("textarea",t,"dcopy");a.readOnly=true;b.after(a);a.select()}}};
+ const vs=mk("div",null,"dvs");versus(vs,D.n,D.p);
  const eg=[...D.pr.map(p=>p[0]),...D.ex.flat().filter(D.f)].slice(1,5).map(x=>x.toUpperCase()).join(", ");
- R0.replaceChildren(m,mk("h3",`${k} only takes words that ${D.rule}`),mk("p",`Like ${eg}.`),rk,td,box,b,mk("p","","dnext"));tick()}
+ R0.replaceChildren(m,mk("h3",`${k} only takes words that ${D.rule}`),mk("p",`Like ${eg}.`),rk,td,box,vs,b,mk("p","","dnext"));tick()}
 function tick(){const e=$("dnext");if(!e)return;const d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,h=x/36e5|0,p=v=>String(v).padStart(2,"0");e.textContent=dayNo()!=D.n?"There's a new rule. Go back to the menu to crack it.":`Next rule in ${h}:${p(x/6e4%60|0)}:${p(x/1e3%60|0)}`}
 setInterval(()=>{if($("daily").open&&D)tick()},1000);
 $("dform").onsubmit=e=>{e.preventDefault();wake();offer()};$("dcrack").onclick=exam;$("dty").onclick=()=>reply(1);$("dtn").onclick=()=>reply(0);$("dhint").onclick=()=>{if(nh()>2||DS.xa||over())return;DS.of.push("?");dsave();count({});dui();$("dmsg").textContent=line("h");if(!muted&&ac)babble(D.p,4)};$("dback").onclick=()=>$("daily").close();$("daily").addEventListener("close",menu);$("dq").onclick=()=>($("dhelp").showModal(),$("dhelp").scrollTop=0);$("dplay").onclick=()=>{$("dhelp").close();if(!over()&&$("daily").open&&!DS.xa&&fine())$("din").focus()};
@@ -312,7 +321,7 @@ function home(t0){
  goat(q(w*.8),B+44,-1,!ok&&T>2.4&&(t*8|0)%2);
  hc.imageSmoothingEnabled=false;const d=z*rt;hc.drawImage(off,0,0,w*d,h*d);const fs=cw<600?17:21;
  if(T>.8&&T<3.2)bubble(hc,wd,stop-(cw<600?6:14),B+4,d,rt,fs,240,pw);if(T>1.9&&T<4)bubble(hc,ok?"Yes.":"No.",kx+(cw<600?14:22),B+4,d,rt,fs,240,pw)}
-function menu(){$("mDaily").textContent=dailyLabel();if(!$("intro").open)$("intro").showModal()}
+function menu(){$("mDaily").textContent=dailyLabel();yesterday();if(!$("intro").open)$("intro").showModal()}
 $("mDaily").onclick=openDaily;$("mHelp").onclick=()=>($("dhelp").showModal(),$("dhelp").scrollTop=0);$("intro").addEventListener("cancel",e=>e.preventDefault());
 let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;if($("story").open)tale(dt);else if($("daily").open)dscene(ts/1000);else home(ts/1000);requestAnimationFrame(loop)}
 menu();requestAnimationFrame(t=>{last=t;loop(t)});

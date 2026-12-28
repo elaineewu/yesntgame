@@ -19,6 +19,13 @@ module.exports = async (req, res) => {
   try {
     if (req.method === "GET") {
       if (!base || !token) return res.status(200).json({ ready: false, days: [] });
+      // ?n=3 gives one day's score, for the town vs. shopkeeper board in the game.
+      const one = new URL(req.url, "http://x").searchParams.get("n");
+      if (one !== null) {
+        if (!/^\d{1,6}$/.test(one) || !int(+one, 1, now + 1)) return res.status(400).end();
+        const [[won, lost]] = await redis([["HMGET", "yesnt:" + +one, "won", "lost"]]);
+        return res.status(200).json({ ready: true, won: +won || 0, lost: +lost || 0 });
+      }
       const ns = [];
       for (let n = now + 1; n > 0 && ns.length < 60; n--) ns.push(n);
       const rows = await redis(ns.map(n => ["HGETALL", "yesnt:" + n]));
