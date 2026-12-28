@@ -160,19 +160,19 @@ const TALES=[
 ["have a vowel (a, e, i, o, u) as their exact middle letter",w=>w.length%2==1&&/[aeiou]/.test(w[w.length>>1]),"cat/horse chair/table bread/butter clock/watch","train black sun green drink","tiger river lemon music paper"],
 ["look the same in a mirror when written in capitals",rx(/^[ahimotuvwxy]+$/),"tomato/potato math/science hat/cap mouth/nose","moth vomit atom youth maximum","planet clock winter bread finger"]
 ];
-// Sunday special: two shopkeepers share a shop and a word must please both.
+// Sunday special: two shopkeepers share a shop and a word must please both. Pair one easy rule with one harder one.
 // [shop A, rule A, test A, shop B, rule B, test B, four liked/refused pairs, five more yes, five more no]
 const SUN=[
-[0,"end with two consonants",rx(/[^aeiouy]{2}$/),3,"start with a vowel",rx(/^[aeiou]/),"elephant/apple island/forest artist/lamp insect/orange","adult effort arm expert east","igloo music ocean plant river"],
-[5,"end with a vowel",rx(/[aeiou]$/),2,"are exactly five letters long",w=>w.length==5,"pizza/tiger piano/banana house/window table/cheese","mango zebra apple movie snake","chair potato music coffee garden"],
-[4,"have an odd number of letters",w=>w.length%2==1,1,"start with S",rx(/^s/),"snake/summer shark/street smile/music salad/coffee","storm sugar sound sunrise stomach","salt school tiger river garden"],
+[0,"have two neighboring letters of the alphabet side by side, like AB or ST",w=>[...w].some((x,i)=>w.charCodeAt(i+1)==x.charCodeAt()+1),3,"start with a vowel",rx(/^[aeiou]/),"under/apple east/orange artist/student able/table","understand august idea abandon order","animal river nose hand stone"],
+[5,"have a vowel as their exact middle letter",w=>w.length%2==1&&/[aeiou]/.test(w[w.length>>1]),2,"are exactly five letters long",w=>w.length==5,"train/tiger black/water green/dog chair/pizza","plant beach smile clock fruit","river money cat garden music"],
+[4,"have a dotted letter, i or j, in lowercase",rx(/[ij]/),1,"start with S",rx(/^s/),"smile/snake silver/fish spider/shark ship/table","sing sailor stick skirt swim","summer school pizza window apple"],
 [2,"have the letter R in them",rx(/r/),0,"have an even number of letters",w=>w.length%2==0,"forest/river winter/banana garden/planet purple/music","orange carrot bridge bear mirror","robot bread castle moon cloud"],
-[3,"have two vowels side by side",rx(/[aeiou]{2}/),4,"start with a letter from A to M",rx(/^[a-m]/),"bread/train cloud/dancer fruit/queen beach/window","house guitar moon balloon cheese","rain spoon tiger lamp kitchen"],
-[1,"have the letter O in them",rx(/o/),5,"never use the letter E",w=>!/e/.test(w),"robot/phone piano/cat moon/nose cow/table","cotton window dragon frog boat","stone money milk river lamp"],
-[0,"have the letter T in them",rx(/t/),2,"end with a consonant",rx(/[^aeiou]$/),"rabbit/table planet/river winter/tomato tiger/lemon","carpet street cotton butter ghost","pirate potato garden moon house"],
-[4,"are five letters or shorter",w=>w.length<6,5,"have the letter L in them",rx(/l/),"milk/yellow clock/storm lamp/pencil gold/house","plant shelf flag black help","elephant school tiger bird garden"],
-[1,"have the letter A in them",rx(/a/),3,"are six letters or longer",w=>w.length>5,"garden/bread banana/pencil castle/music planet/cat","animal basket camera jacket island","winter lamp purple train river"],
-[5,"have the letter N in them",rx(/n/),0,"start with a letter from N to Z",rx(/^[n-z]/),"queen/banana piano/table window/kitchen sun/dog","train spoon rain person onion","tiger lemon river finger cat"]];
+[3,"switch between consonants and vowels the whole way through",LONE,4,"start with a letter from A to M",rx(/^[a-m]/),"banana/bread camera/window lemon/tomato hotel/cloud","animal final hero magic lemonade","paper river friend house spoon"],
+[1,"have the letter O in them",rx(/o/),5,"have as many vowels as consonants",w=>vow(w)*2==w.length,"tomato/robot home/cake boat/cloud lion/table","moon rose police code potato","lemon house animal bike river"],
+[0,"have the letter T in them",rx(/t/),2,"have a letter that dips below the line in lowercase, like g or y",rx(/[gjpqy]/),"party/water tiger/purple plate/table night/king","pocket guitar cottage empty jacket","tomato street yellow window garden"],
+[4,"are five letters or shorter",w=>w.length<6,5,"have three consonants in a row",rx(/[^aeiouy]{3}/),"match/tiger lunch/kitchen month/house first/strong","north watch angry bench earth","mouse music children hundred garden"],
+[1,"have the letter A in them",rx(/a/),3,"have a first letter that comes before their last letter in the alphabet",w=>w[0]<w.at(-1),"cat/dog castle/table heart/moon flag/river","animal garden paint farmer beach","snake water fish house pizza"],
+[5,"have the letter N in them",rx(/n/),0,"use a letter more than once, but never twice in a row",w=>/(.).*\1/.test(w)&&!/(.)\1/.test(w),"banana/tomato onion/lemon engine/garden window/apple","eleven medicine nation pancake concert","kitten music planet potato sun"]];
 const sunday=n=>n>7&&n%7==1;
 let FAKE=0;// ?sunday previews a Sunday special without touching saves or counts
 function dayNo(d=new Date()){return FAKE||Math.max(1,Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5)+1)}
