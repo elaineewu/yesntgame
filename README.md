@@ -6,4 +6,4 @@ No build step: host the folder on any static host. The `TALES` list in `index.ht
 
 Visits are counted with Vercel Web Analytics. Open the site with `?me` to leave a browser out.
 
-`api/count.js` keeps anonymous daily totals (opened, started, finished, cracked) in an Upstash Redis database connected in Vercel. See them at `/stats.html`. Without a database the game works the same and nothing is counted.
+`api/count.js` keeps anonymous daily totals (opened, started, finished, cracked, came back, shared, and roughly how many words people had offered) in an Upstash Redis database connected in Vercel. See them at `/stats.html`, which also names each day's rule once that day is over in every time zone. Without a database the game works the same and nothing is counted.

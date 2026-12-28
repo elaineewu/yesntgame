@@ -38,10 +38,19 @@ module.exports = async (req, res) => {
     if (!b || !int(b.n, Math.max(1, now - 1), now + 1)) return res.status(400).end();
     const f = [];
     if (b.open === 1) f.push(["open", 1]);
+    // "seen" is how many opens said whether they'd played before, so percentages only use those.
+    if (b.open === 1 && int(b.back, 0, 1)) { f.push(["seen", 1]); if (b.back) f.push(["back", 1]); }
     if (b.start === 1) f.push(["start", 1]);
+    // Where people quit: s0..s10 is how many got at least that far, e0..e10 how many finished from there.
+    if (b.full === 1) {
+      if (b.start === 1) f.push(["s0", 1]);
+      if ([1, 3, 6, 10].includes(b.step)) f.push(["s" + b.step, 1]);
+      if (b.shared === 1) f.push(["shared", 1]);
+    }
     if (b.end === "won" || b.end === "lost") {
       if (!int(b.words, 0, 10) || !int(b.hints, 0, 3) || !int(b.tries, 1, 2)) return res.status(400).end();
       f.push([b.end, 1]);
+      if (b.full === 1) f.push(["e" + [10, 6, 3, 1, 0].find(k => b.words >= k), 1]);
       if (b.end === "won") {
         f.push(["words", b.words], ["hints", b.hints]);
         if (b.tries === 1) f.push(["first", 1]);
