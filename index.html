@@ -186,7 +186,16 @@ $("hs").onclick=()=>{muted=!muted;try{localStorage.setItem("yesntmute",muted?"1"
 for(const e of["pointerup","keydown"])addEventListener(e,wake,true);
 let D=null,W0=null,seenN=0;
 fetch("words.txt").then(x=>x.ok?x.text():"").then(x=>{const a=x.split("\n");if(a.length>5e4)W0=new Set(a)}).catch(()=>{});
-const ICON=["\u{1F956}","\u{1F570}\uFE0F","\u{1F41F}","\u{1F3A9}","\u{1F3E6}","\u{1F9C0}"],LK=["Lovely, I'll take it.","Yes. That one.","Now that's a word.","Mm. Perfect.","I'll take two."],RF=["No.","Absolutely not.","Take it away.","The goat can have it.","Not in my shop."];
+const ICON=["\u{1F956}","\u{1F570}\uFE0F","\u{1F41F}","\u{1F3A9}","\u{1F3E6}","\u{1F9C0}"];
+// What each shopkeeper says: y yes, n no, u unknown word, h hint. Keep yes and no unmistakable. # becomes the word.
+const SAY={
+0:{y:["Ooh, yes. Wait until I tell Dot.","Yes, love. I heard # was a good one.","Yes! I'll put it in the window.","Yes. Between you and me, it's my favorite.","Lovely. Yes. Tell no one."],n:["No, love. I've heard things about #.","Oh no. Not after what happened.","No. People would talk.","No, dear. You didn't hear it from me.","Absolutely not. Ask anyone."],u:"#? Nobody has said that to me, and people tell me everything.",h:"Come here. You didn't get these from me."},
+1:{y:["Hm. Fine.","Yes. I suppose.","Acceptable.","Yes. Don't smile about it.","It'll do. Yes."],n:["No.","Hm. No.","I've seen better. No.","No. Take # with you.","Was that a joke? No."],u:"#? I'll need to see some proof that's a word.",h:"If it gets you out of my shop."},
+2:{y:["Yes! Oh, thank goodness.","Yes. Put it in the vault. Quickly.","Yes, yes. Did anyone follow you?","Yes. # feels safe.","Oh good. Yes. I can breathe."],n:["No! Take it away!","No. What if it gets out?","Oh no. No, no, no.","No. # makes me nervous.","No. I won't sleep now."],u:"#? I don't know that word. Should I be worried?",h:"Here. Please don't tell the bank. I am the bank."},
+3:{y:["Yes! I'll name it Gerald.","Yes. # is beautiful.","Oh, yes. It can sit next to Kevin.","Yes! Look at it. Just look.","Yes. I think I'll cry."],n:["No. But I wish it well.","Oh, no. Kevin wouldn't like it.","No. Set it free.","No, but what a lovely try.","Sadly, no. Goodbye, #."],u:"#? I've never met one. How exciting.",h:"These two came to me in a dream."},
+5:{y:["Yes. And don't argue.","Obviously yes. You sounded unsure.","Yes. I said it first.","Yes, but not for the reason you think.","Yes. Everyone else would say no."],n:["No. You're wrong.","No, and I'd say it again.","No. Good word, wrong shop.","Wrong. No. Next.","No. I don't care what Mabel told you."],u:"That's not a word. I know every word, and # isn't one.",h:"You don't need a hint. Here's a hint."},
+7:{y:["Yes! Sorry, yes. I was miles away.","Yes. Just in time.","Yes! That one's right on time.","Yes. Add it to the pile, please.","Oh! Yes. How long were you waiting?"],n:["No, sorry. Sorry.","No. Is that the time?","No. Maybe yesterday.","Sorry, no. I'm behind on everything.","No. # needs winding, I think."],u:"#? Sorry, I haven't got to that word yet.",h:"Sorry, I meant to give you these earlier."}};
+let sn=0;const line=(k,w="")=>{const L=SAY[D.p][k],x=Array.isArray(L)?L[(sn++*2+D.n+DS.of.length)%L.length]:L;return x.replace("#",w.toUpperCase())};
 // of: words offered, "?" for a hint. xi: exam tries used. xa: answers in the exam under way
 function dload(){let o;try{o=JSON.parse(localStorage.getItem("yesnt"))}catch(e){}return o&&o.st?o:{n:0,of:[],xi:0,xa:null,fin:0,st:{p:0,w:0,s:0,m:0,lw:0}}}
 let DS=dload();
@@ -206,9 +215,9 @@ function dui(){
  result(fin)}
 function offer(){
  if(over()||DS.xa||left()<1)return;const w=$("din").value.toLowerCase().replace(/[^a-z]/g,""),I=$("din"),say=t=>{$("dmsg").textContent=t;I.select()};if(!w){I.focus();return}
- if(w.length<2)return say("Try a longer word.");if(W0&&!W0.has(w))return say(`${kn()} doesn't know the word "${w.toUpperCase()}". It didn't count.`);
+ if(w.length<2)return say("Try a longer word.");if(W0&&!W0.has(w))return say(line("u",w)+" (It didn't count.)");
  if(DS.of.includes(w)||D.pr.slice(0,nh()+1).flat().includes(w))return say("That one's already on the board.");
- DS.of.push(w);dsave();const ok=D.f(w);I.value="";dui();$("dmsg").textContent=rnd(ok?LK:RF)+(left()?"":" That was your last offer. Time to guess the rule.");try{if(!muted&&ac)ok?run([660,880],.09,.14,.05,"triangle"):tone(180,0,.16,.06)}catch(e){}if(fine())I.focus()}
+ DS.of.push(w);dsave();const ok=D.f(w);I.value="";dui();$("dmsg").textContent=line(ok?"y":"n",w)+(left()?"":" That was your last offer. Time to guess the rule.");try{if(!muted&&ac)ok?run([660,880],.09,.14,.05,"triangle"):tone(180,0,.16,.06)}catch(e){}if(fine())I.focus()}
 function exam(){if(over()||DS.xa)return;DS.xa=[];dsave();dui();$("dask").scrollIntoView({block:"nearest"});play("rush")}
 function reply(v){
  if(!DS.xa||over())return;DS.xa.push(v?1:0);const E=D.ex[DS.xi],n=DS.xa.length;if(n<5){dsave();dui();if(!muted&&ac)try{tone(520+n*60,0,.08,.04)}catch(e){}return}
@@ -226,7 +235,7 @@ function result(fin){
  R0.replaceChildren(m,mk("h3",`${k} only takes words that ${D.rule}`),mk("p",`Like ${eg}.`),rk,td,box,b,mk("p","","dnext"));tick()}
 function tick(){const e=$("dnext");if(!e)return;const d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,h=x/36e5|0,p=v=>String(v).padStart(2,"0");e.textContent=dayNo()!=D.n?"There's a new rule. Go back to the menu to crack it.":`Next rule in ${h}:${p(x/6e4%60|0)}:${p(x/1e3%60|0)}`}
 setInterval(()=>{if($("daily").open&&D)tick()},1000);
-$("dform").onsubmit=e=>{e.preventDefault();wake();offer()};$("dcrack").onclick=exam;$("dty").onclick=()=>reply(1);$("dtn").onclick=()=>reply(0);$("dhint").onclick=()=>{if(nh()>2||DS.xa||over())return;DS.of.push("?");dsave();dui();$("dmsg").textContent=`${kn()} points at two more words.`;if(!muted&&ac)babble(D.p,4)};$("dback").onclick=()=>$("daily").close();$("daily").addEventListener("close",menu);$("dq").onclick=()=>($("dhelp").showModal(),$("dhelp").scrollTop=0);$("dplay").onclick=()=>{$("dhelp").close();if(!over()&&$("daily").open&&!DS.xa&&fine())$("din").focus()};
+$("dform").onsubmit=e=>{e.preventDefault();wake();offer()};$("dcrack").onclick=exam;$("dty").onclick=()=>reply(1);$("dtn").onclick=()=>reply(0);$("dhint").onclick=()=>{if(nh()>2||DS.xa||over())return;DS.of.push("?");dsave();dui();$("dmsg").textContent=line("h");if(!muted&&ac)babble(D.p,4)};$("dback").onclick=()=>$("daily").close();$("daily").addEventListener("close",menu);$("dq").onclick=()=>($("dhelp").showModal(),$("dhelp").scrollTop=0);$("dplay").onclick=()=>{$("dhelp").close();if(!over()&&$("daily").open&&!DS.xa&&fine())$("din").focus()};
 function dscene(t0){
  const el=$("dv"),cw=el.clientWidth,z=2,rt=Math.min(2,devicePixelRatio||1),w=Math.ceil(cw/z),ch2=el.clientHeight,h=ch2/z,B=h-30,q=Math.round,t=calm.matches?3:t0,k2=el.getContext("2d");if(!cw)return;
  if(off.width!=w||off.height!=h){off.width=w;off.height=h}const pw=q(cw*rt),ph=q(ch2*rt);if(el.width!=pw||el.height!=ph){el.width=pw;el.height=ph}
