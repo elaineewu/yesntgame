@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Yesn't</title>
 <meta name="description" content="A daily word game. The shopkeeper has a secret rule about words. Offer any word, get a yes or a no, and crack the rule.">
-<meta property="og:url" content="https://yesntgame.vercel.app">
+<meta property="og:url" content="https://yesnt.org">
+<link rel="canonical" href="https://yesnt.org/">
 <meta property="og:title" content="Yesn't, a daily word game">
 <meta property="og:description" content="The shopkeeper has a secret rule about words. Can you crack it?">
 <link rel="icon" href="goat.svg?v=3"><link rel="apple-touch-icon" href="goat.png?v=3">
@@ -262,6 +263,13 @@ function verdict(w){if(!D.two)return line(D.f(w)?"y":"n",w);const [a,b]=who(w),i
 const KEY=/[?&]sunday\b/.test(location.search)?(FAKE=71,"yesntpreview"):"yesnt";if(FAKE)try{localStorage.removeItem(KEY)}catch(e){}
 // of: words offered, "?" for a hint. xi: exam tries used. xa: answers in the exam under way
 function dload(){let o;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}return o&&o.st?o:{n:0,of:[],xi:0,xa:null,fin:0,st:{p:0,w:0,s:0,m:0,lw:0}}}
+// Moving house: the old address hands a player's save to yesnt.org in the link, and this takes it in. The further-along save wins.
+function movein(){const m=/[#&]save=([^&]*)/.exec(location.hash);if(!m)return;history.replaceState(null,"",location.pathname+location.search);
+ try{const b=JSON.parse(decodeURIComponent(m[1])),o=b.d,i=(v,hi)=>Math.min(hi,Math.max(0,Math.floor(+v)||0));
+ for(const k of["yesntme","yesntmute","yesntseen","yesntopen"])if(typeof b[k]=="string"&&/^\d{1,6}$/.test(b[k])&&localStorage.getItem(k)==null)localStorage.setItem(k,b[k]);
+ if(!o||!o.st)return;const h=JSON.parse(localStorage.getItem("yesnt")||"null");if(h&&h.st&&(h.st.p>o.st.p||h.st.p==o.st.p&&(h.n>o.n||h.n==o.n&&(h.of||[]).length>=(o.of||[]).length)))return;
+ localStorage.setItem("yesnt",JSON.stringify({n:i(o.n,1e6),of:(Array.isArray(o.of)?o.of:[]).filter(w=>typeof w=="string"&&/^([a-z]{2,40}|\?)$/.test(w)).slice(0,13),xi:i(o.xi,2),xa:Array.isArray(o.xa)?o.xa.slice(0,4).map(v=>v?1:0):null,fin:i(o.fin,2),tr:o.tr?1:0,st:{p:i(o.st.p,1e5),w:i(o.st.w,1e5),s:i(o.st.s,1e5),m:i(o.st.m,1e5),lw:i(o.st.lw,1e6)}}))}catch(e){}}
+movein();
 let DS=dload();
 const dsave=()=>{try{localStorage.setItem(KEY,JSON.stringify(DS))}catch(e){}},over=()=>!!DS.fin,nh=()=>DS.of.filter(x=>x=="?").length,kn=()=>FOLK[D.p][0]+(D.two?" and "+FOLK[D.two.p][0]:""),used=()=>DS.of.length-nh(),left=()=>MAXW-used();
 function today(){const n=dayNo();if(!D||D.n!=n)D=puzzle(n);if(DS.n!=n){DS.n=n;DS.of=[];DS.xi=0;DS.xa=null;DS.fin=0;DS.tr=0}}
@@ -290,7 +298,7 @@ function reply(v){
  const ok=E.filter((w,i)=>!!D.f(w)==!!DS.xa[i]).length;DS.xa=null;DS.xi++;if(ok==5)return finish(1);if(DS.xi>1)return finish(2);dsave();dui();$("dmsg").textContent=`${kn()} agree${D.two?"":"s"} with ${ok} of your 5 answers. You have one more try.`;play("shut")}
 function finish(f){DS.fin=f;const st=DS.st;st.p++;if(f==1){st.w++;st.s=st.lw==D.n-1?st.s+1:1;st.lw=D.n;st.m=Math.max(st.m,st.s)}else st.s=0;dsave();count({end:f==1?"won":"lost",words:used(),hints:nh(),tries:DS.xi});dui();play(f==1?"won":"goat");$("daily").scrollTo({top:0,behavior:"smooth"})}
 const cnt=()=>{const n=used(),h=nh();return (n==1?"1 word":n+" words")+(h?h==1?" and 1 hint":` and ${h} hints`:"")};
-function shareText(){const m=DS.of.map(x=>x=="?"?"\u{1F4A1}":D.f(x)?"\u{1F7E2}":"\u{1F534}").join("");return `Yesn't #${D.n} ${D.two?"Sunday special "+ICON[D.t]+ICON[D.two.t]:ICON[D.t]}\n${D.pr[0][0].toUpperCase()} yes, ${D.pr[0][1].toUpperCase()} no\n${m?m+"\n":""}${DS.fin==1?`Cracked ${D.two?"both rules":kn()+"'s rule"} in ${cnt()}`:`\u{1F410} ${kn()} kept ${D.two?"their secrets":"the secret"}`}\n${/^http/.test(location.origin)?location.origin:"https://yesntgame.vercel.app"}`}
+function shareText(){const m=DS.of.map(x=>x=="?"?"\u{1F4A1}":D.f(x)?"\u{1F7E2}":"\u{1F534}").join("");return `Yesn't #${D.n} ${D.two?"Sunday special "+ICON[D.t]+ICON[D.two.t]:ICON[D.t]}\n${D.pr[0][0].toUpperCase()} yes, ${D.pr[0][1].toUpperCase()} no\n${m?m+"\n":""}${DS.fin==1?`Cracked ${D.two?"both rules":kn()+"'s rule"} in ${cnt()}`:`\u{1F410} ${kn()} kept ${D.two?"their secrets":"the secret"}`}\n${/^http/.test(location.origin)?location.origin:"https://yesnt.org"}`}
 function result(fin){
  const R0=$("dres");R0.hidden=!fin;if(!fin||R0.children.length)return;$("dmsg").textContent="";
  const st=DS.st,k=kn(),n=DS.of.length,mk=(t,x,id)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(id)e.id=id;return e},m=mk("div","The Tiny Times"),ok=DS.fin==1,rk=mk("p",ok?(n<3?"Are you two related?":n<6?"Nicely done.":n<9?`${k} ${D.two?"are":"is"} impressed, quietly.`:"That was close."):`${k} kept ${D.two?"their secrets":"the secret"}, so the goat took the blame.`);m.className="mast";rk.className="rank";
@@ -387,5 +395,8 @@ menu();requestAnimationFrame(t=>{last=t;loop(t)});
 {const q=location.search;let me;try{if(/[?&]me\b/.test(q))localStorage.setItem("yesntme","1");if(/[?&]notme\b/.test(q))localStorage.removeItem("yesntme");me=localStorage.getItem("yesntme")}catch(e){}
 count({view:1});document.addEventListener("visibilitychange",()=>{if(!document.hidden)count({view:1})});
 if(location.protocol=="https:"&&!me){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};const c=document.createElement("script");c.defer=true;c.src="/_vercel/insights/script.js";document.body.append(c)}}
+// The old address: once yesnt.org loads for this player, carry their streak over and send them there.
+if(location.hostname=="yesntgame.vercel.app"){const g=new Image();g.onload=()=>{if(document.querySelector("#daily[open],#story[open]"))return;const b={};try{for(const k of["yesntme","yesntmute","yesntseen","yesntopen"]){const v=localStorage.getItem(k);if(v!=null)b[k]=v}const d=localStorage.getItem("yesnt");if(d)b.d=JSON.parse(d)}catch(e){}
+location.replace("https://yesnt.org/"+location.search+(Object.keys(b).length?"#save="+encodeURIComponent(JSON.stringify(b)):""))};g.src="https://yesnt.org/goat.svg?t="+Date.now()}
 </script>
 </body></html>
