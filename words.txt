@@ -4929,6 +4929,8 @@ barbel
 barbell
 barbells
 barbels
+barbeque
+barbeques
 barber
 barbered
 barbering
@@ -6427,6 +6429,8 @@ birthrights
 births
 birthstone
 birthstones
+biryani
+biryanis
 bis
 biscuit
 biscuits
@@ -23127,6 +23131,8 @@ entreating
 entreatingly
 entreats
 entreaty
+entree
+entrees
 entrench
 entrenched
 entrenches
@@ -32384,6 +32390,8 @@ holing
 holism
 holistic
 holistically
+hollandaise
+hollandaises
 holler
 hollered
 hollering
@@ -36629,6 +36637,8 @@ jailhouse
 jailhouses
 jailing
 jails
+jalapeno
+jalapenos
 jalopies
 jalopy
 jalousie
@@ -64658,6 +64668,8 @@ sowing
 sown
 sows
 soy
+soya
+soyas
 soybean
 soybeans
 sozzled
@@ -68663,6 +68675,8 @@ tagliatelle
 tagline
 taglines
 tags
+tahini
+tahinis
 taiga
 taigas
 tail
