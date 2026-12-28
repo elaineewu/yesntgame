@@ -34,10 +34,10 @@ main{max-width:1240px;margin:auto;padding:16px max(16px,2vw) 48px}
 #home #mDaily{font-size:22px;min-height:62px;padding:8px 34px}#home #mode{font-size:16px;margin-top:4px}#home .two button{min-height:46px;font-size:16px;padding:6px 16px}#home button[hidden]{display:none}#home button:focus-visible{outline-color:#ffd04f}
 #best:empty{display:none}#home #best{font-size:16px;color:#ffd04f}
 #hs{position:fixed;top:14px;right:14px;z-index:1;background:#2b1740;color:#fff4d6;border-color:#fff4d6}
-@media(max-width:560px){#home .row{display:grid;max-width:340px}#home .two{grid-template-columns:1fr 1fr}#home .two button{padding:6px 8px}}
+@media(max-width:560px){#home .row{display:grid;max-width:340px}#home .two{grid-template-columns:repeat(3,auto)}#home .two button{padding:6px 8px}}
 </style>
 <dialog id="intro" aria-labelledby="it"><canvas id="hv" aria-hidden="true"></canvas><div id="home"><h2 id="it">Yesn't</h2><p>Every day, one shopkeeper has a secret rule about words. Crack it.</p>
-<div class="row"><button class="go" id="mDaily" autofocus>Play today's rule</button></div><div class="row two"><button id="mHelp">How to play</button><button id="mTale">The story</button></div></div><button id="hs">Sound on</button></dialog>
+<div class="row"><button class="go" id="mDaily" autofocus>Play today's rule</button></div><div class="row two"><button id="mHelp">How to play</button><button id="mTale">The story</button><button id="mPast">Archive</button></div></div><button id="hs">Sound on</button></dialog>
 <style>
 #daily{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow:hidden auto}
 #dwrap{max-width:680px;margin:auto;padding:10px max(12px,2vw) 32px}
@@ -65,6 +65,13 @@ main{max-width:1240px;margin:auto;padding:16px max(16px,2vw) 48px}
 <p>You start with one word they like and one they refuse. Offer any word you want and see what they say. You get ten.</p>
 <p>When you think you know, tap <b>I know the rule</b>. They'll show you five new words, and you say which ones they'd take. Get all five right to win. You have two tries.</p>
 <p>The rule is always about the word itself: its spelling, its shape, or something hiding inside it. It's never about what the word means.</p><p><b>Sundays are special.</b> Two shopkeepers share a shop, each with their own rule, and a word has to please them both. When it doesn't, you'll see who said no.</p><p>Stuck? A hint shows two more words. It doesn't use up any of your ten, but it does show in your result.</p><button id="dplay">Got it</button><button id="dtale">Watch the story</button></dialog>
+<style>
+#past{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow:hidden auto}
+#past .dh h2{outline:0}#past .dh::after{content:"";width:72px}#past>div>p{text-align:center;font-weight:600;text-wrap:balance;margin:0 auto 14px;max-width:34em}
+#plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}#plist button{width:100%;min-height:62px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:center;text-align:left;padding:8px 14px}
+#plist b{font:700 24px/1 "Pixelify Sans",Figtree,sans-serif;min-width:2ch}#plist small{display:block;font-size:15px;font-weight:400}#plist em{font-style:normal;text-align:right}#plist .won{color:var(--up)}#plist .lost{color:var(--hot)}
+</style>
+<dialog id="past" aria-labelledby="pt"><div id="pwrap" style="max-width:680px;margin:auto;padding:10px max(12px,2vw) 32px"><div class="dh"><button id="pback" style="width:72px">Menu</button><h2 id="pt" tabindex="-1" autofocus>Archive</h2></div><p id="pmsg"></p><ul id="plist"></ul></div></dialog>
 <style>
 #story{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#2b1740;color:#fff4d6;overflow:hidden}
 #sv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
@@ -263,23 +270,32 @@ function verdict(w){if(!D.two)return line(D.f(w)?"y":"n",w);const [a,b]=who(w),i
 const KEY=/[?&]sunday\b/.test(location.search)?(FAKE=71,"yesntpreview"):"yesnt";if(FAKE)try{localStorage.removeItem(KEY)}catch(e){}
 // of: words offered, "?" for a hint. xi: exam tries used. xa: answers in the exam under way
 function dload(){let o;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}return o&&o.st?o:{n:0,of:[],xi:0,xa:null,fin:0,st:{p:0,w:0,s:0,m:0,lw:0}}}
+// The archive keeps every earlier day by number, whether it was played on the day or later. PAST is the archived day being played, or 0 for today's.
+let PAST=0;
+function pasts(){try{const o=JSON.parse(localStorage.getItem("yesntpast"));if(o&&typeof o=="object")return o}catch(e){}return{}}
+function pset(n,{of,xi,xa,fin}){if(FAKE)return;const o=pasts();o[n]={of,xi,xa,fin};try{localStorage.setItem("yesntpast",JSON.stringify(o))}catch(e){}}
 // Moving house: the old address hands a player's save to yesnt.org in the link, and this takes it in. The further-along save wins.
 function movein(){const m=/[#&]save=([^&]*)/.exec(location.hash);if(!m)return;history.replaceState(null,"",location.pathname+location.search);
  try{const b=JSON.parse(decodeURIComponent(m[1])),o=b.d,i=(v,hi)=>Math.min(hi,Math.max(0,Math.floor(+v)||0));
  for(const k of["yesntme","yesntmute","yesntseen","yesntopen"])if(typeof b[k]=="string"&&/^\d{1,6}$/.test(b[k])&&localStorage.getItem(k)==null)localStorage.setItem(k,b[k]);
+const cl=o=>({of:(Array.isArray(o.of)?o.of:[]).filter(w=>typeof w=="string"&&/^([a-z]{2,40}|\?)$/.test(w)).slice(0,13),xi:i(o.xi,2),xa:Array.isArray(o.xa)?o.xa.slice(0,4).map(v=>v?1:0):null,fin:i(o.fin,2)});
+ if(b.p&&typeof b.p=="object"){const mine=pasts();for(const k in b.p)if(/^\d{1,5}$/.test(k)&&b.p[k]&&!(mine[k]&&mine[k].fin))mine[k]=cl(b.p[k]);localStorage.setItem("yesntpast",JSON.stringify(mine))}
  if(!o||!o.st)return;const h=JSON.parse(localStorage.getItem("yesnt")||"null");if(h&&h.st&&(h.st.p>o.st.p||h.st.p==o.st.p&&(h.n>o.n||h.n==o.n&&(h.of||[]).length>=(o.of||[]).length)))return;
- localStorage.setItem("yesnt",JSON.stringify({n:i(o.n,1e6),of:(Array.isArray(o.of)?o.of:[]).filter(w=>typeof w=="string"&&/^([a-z]{2,40}|\?)$/.test(w)).slice(0,13),xi:i(o.xi,2),xa:Array.isArray(o.xa)?o.xa.slice(0,4).map(v=>v?1:0):null,fin:i(o.fin,2),tr:i(o.tr,2),sh:o.sh?1:0,st:{p:i(o.st.p,1e5),w:i(o.st.w,1e5),s:i(o.st.s,1e5),m:i(o.st.m,1e5),lw:i(o.st.lw,1e6)}}))}catch(e){}}
+ localStorage.setItem("yesnt",JSON.stringify({n:i(o.n,1e6),...cl(o),tr:i(o.tr,2),sh:o.sh?1:0,st:{p:i(o.st.p,1e5),w:i(o.st.w,1e5),s:i(o.st.s,1e5),m:i(o.st.m,1e5),lw:i(o.st.lw,1e6)}}))}catch(e){}}
 movein();
 let DS=dload();
-const dsave=()=>{try{localStorage.setItem(KEY,JSON.stringify(DS))}catch(e){}},over=()=>!!DS.fin,nh=()=>DS.of.filter(x=>x=="?").length,kn=()=>FOLK[D.p][0]+(D.two?" and "+FOLK[D.two.p][0]:""),used=()=>DS.of.length-nh(),left=()=>MAXW-used();
-function today(){const n=dayNo();if(!D||D.n!=n)D=puzzle(n);if(DS.n!=n){DS.n=n;DS.of=[];DS.xi=0;DS.xa=null;DS.fin=0;DS.tr=0;DS.sh=0}}
+const dsave=()=>{if(PAST)return pset(PAST,DS);try{localStorage.setItem(KEY,JSON.stringify(DS))}catch(e){}},over=()=>!!DS.fin,nh=()=>DS.of.filter(x=>x=="?").length,kn=()=>FOLK[D.p][0]+(D.two?" and "+FOLK[D.two.p][0]:""),used=()=>DS.of.length-nh(),left=()=>MAXW-used();
+function today(){const n=dayNo();if(!D||D.n!=n)D=puzzle(n);if(DS.n!=n){if(DS.n&&(DS.of.length||DS.xi||DS.xa))pset(DS.n,DS);const p=pasts()[n]||{};DS.n=n;DS.of=p.of||[];DS.xi=p.xi||0;DS.xa=p.xa||null;DS.fin=p.fin||0;DS.tr=0;DS.sh=0}}
 // Anonymous totals for /stats.html: one "opened", one "started" and one "finished" per browser per day.
 // back: whether this browser has played an earlier day. step: 1st, 3rd, 6th or 10th word offered. DS.tr is 2 when a round was followed from its start, so partial rounds don't skew "where people quit".
 const before=n=>{const o=dload();return o.n>0&&o.n<n?1:0};
-function count(o){try{if(FAKE||location.protocol!="https:"&&!window.countTest||navigator.webdriver&&!window.countTest||localStorage.getItem("yesntme"))return;const n=dayNo(),v=o.view;delete o.view;if(localStorage.getItem("yesntopen")!=n){localStorage.setItem("yesntopen",n);o.open=1;o.back=v?before(n):0}if(!v&&!DS.tr){DS.tr=2;o.start=1;dsave()}if(DS.tr==2&&!v)o.full=1;else{delete o.step;delete o.shared}if(!o.open&&!o.start&&!o.end&&!o.step&&!o.shared)return;fetch("/api/count",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({n:v?n:D.n,...o})}).catch(()=>{})}catch(e){}}
-function dailyLabel(){DS=dload();today();return over()?"See your result":DS.of.length||DS.xa?`Back to ${kn()}`:D.two?"Play the Sunday special":"Play today's rule"}
+function count(o){try{if(FAKE||location.protocol!="https:"&&!window.countTest||navigator.webdriver&&!window.countTest||localStorage.getItem("yesntme"))return;const n=dayNo(),v=o.view;if(PAST&&!v)return;delete o.view;if(localStorage.getItem("yesntopen")!=n){localStorage.setItem("yesntopen",n);o.open=1;o.back=v?before(n):0}if(!v&&!DS.tr){DS.tr=2;o.start=1;dsave()}if(DS.tr==2&&!v)o.full=1;else{delete o.step;delete o.shared}if(!o.open&&!o.start&&!o.end&&!o.step&&!o.shared)return;fetch("/api/count",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({n:v?n:D.n,...o})}).catch(()=>{})}catch(e){}}
+function dailyLabel(){if(PAST&&$("daily").open)return over()?"See your result":`Back to ${kn()}`;PAST=0;DS=dload();today();return over()?"See your result":DS.of.length||DS.xa?`Back to ${kn()}`:D.two?"Play the Sunday special":"Play today's rule"}
 const fine=()=>matchMedia("(pointer:fine)").matches;
-function openDaily(){today();seenN=DS.of.length;$("din").value="";$("dmsg").textContent="";$("dres").replaceChildren();$("daily").showModal();$("daily").scrollTop=0;dui();let k;try{k=localStorage.getItem("yesntseen");localStorage.setItem("yesntseen","1")}catch(e){}
+function openDaily(){today();board()}
+let D0=0;
+function openPast(n){PAST=D0=n;D=puzzle(n);DS={...dload(),of:[],xi:0,xa:null,fin:0,...pasts()[n],n};board()}
+function board(){$("dback").textContent=PAST?"Back":"Menu";seenN=DS.of.length;$("din").value="";$("dmsg").textContent="";$("dres").replaceChildren();$("daily").showModal();$("daily").scrollTop=0;dui();let k;try{k=localStorage.getItem("yesntseen");localStorage.setItem("yesntseen","1")}catch(e){}
  if(!k&&!over())($("dhelp").showModal(),$("dhelp").scrollTop=0);else if(!over()&&!DS.xa&&fine())$("din").focus();else $("dback").focus();if(!muted&&ac&&!over())babble(D.p,6)}
 function dui(){
  const fin=over(),k=kn(),Y=[],N=[],put=(w,ok,nw)=>(ok?Y:N).push([w,nw]);let h=1;D.pr.slice(0,1).forEach(p=>{put(p[0],1);put(p[1],0)});
@@ -298,9 +314,9 @@ function exam(){if(over()||DS.xa)return;DS.xa=[];dsave();count({});dui();$("dask
 function reply(v){
  if(!DS.xa||over())return;DS.xa.push(v?1:0);const E=D.ex[DS.xi],n=DS.xa.length;if(n<5){dsave();dui();if(!muted&&ac)try{tone(520+n*60,0,.08,.04)}catch(e){}return}
  const ok=E.filter((w,i)=>!!D.f(w)==!!DS.xa[i]).length;DS.xa=null;DS.xi++;if(ok==5)return finish(1);if(DS.xi>1)return finish(2);dsave();dui();$("dmsg").textContent=`${kn()} agree${D.two?"":"s"} with ${ok} of your 5 answers. You have one more try.`;play("shut")}
-function finish(f){DS.fin=f;const st=DS.st;st.p++;if(f==1){st.w++;st.s=st.lw==D.n-1?st.s+1:1;st.lw=D.n;st.m=Math.max(st.m,st.s)}else st.s=0;dsave();count({end:f==1?"won":"lost",words:used(),hints:nh(),tries:DS.xi});dui();play(f==1?"won":"goat");$("daily").scrollTo({top:0,behavior:"smooth"})}
+function finish(f){DS.fin=f;const st=PAST?{}:DS.st;st.p++;if(f==1){st.w++;st.s=st.lw==D.n-1?st.s+1:1;st.lw=D.n;st.m=Math.max(st.m,st.s)}else st.s=0;dsave();count({end:f==1?"won":"lost",words:used(),hints:nh(),tries:DS.xi});dui();play(f==1?"won":"goat");$("daily").scrollTo({top:0,behavior:"smooth"})}
 const cnt=()=>{const n=used(),h=nh();return (n==1?"1 word":n+" words")+(h?h==1?" and 1 hint":` and ${h} hints`:"")};
-function shareText(){const m=DS.of.map(x=>x=="?"?"\u{1F4A1}":D.f(x)?"\u{1F7E2}":"\u{1F534}").join("");return `Yesn't #${D.n} ${D.two?"Sunday special "+ICON[D.t]+ICON[D.two.t]:ICON[D.t]}\n${D.pr[0][0].toUpperCase()} yes, ${D.pr[0][1].toUpperCase()} no\n${m?m+"\n":""}${DS.fin==1?`Cracked ${D.two?"both rules":kn()+"'s rule"} in ${cnt()}`:`\u{1F410} ${kn()} kept ${D.two?"their secrets":"the secret"}`}\n${/^http/.test(location.origin)?location.origin:"https://yesnt.org"}`}
+function shareText(){const m=DS.of.map(x=>x=="?"?"\u{1F4A1}":D.f(x)?"\u{1F7E2}":"\u{1F534}").join("");return `Yesn't #${D.n}${PAST?" (archive)":""} ${D.two?"Sunday special "+ICON[D.t]+ICON[D.two.t]:ICON[D.t]}\n${D.pr[0][0].toUpperCase()} yes, ${D.pr[0][1].toUpperCase()} no\n${m?m+"\n":""}${DS.fin==1?`Cracked ${D.two?"both rules":kn()+"'s rule"} in ${cnt()}`:`\u{1F410} ${kn()} kept ${D.two?"their secrets":"the secret"}`}\n${/^http/.test(location.origin)?location.origin:"https://yesnt.org"}`}
 function result(fin){
  const R0=$("dres");R0.hidden=!fin;if(!fin||R0.children.length)return;$("dmsg").textContent="";
  const st=DS.st,k=kn(),n=DS.of.length,mk=(t,x,id)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(id)e.id=id;return e},m=mk("div","The Tiny Times"),ok=DS.fin==1,rk=mk("p",ok?(n<3?"Are you two related?":n<6?"Nicely done.":n<9?`${k} ${D.two?"are":"is"} impressed, quietly.`:"That was close."):`${k} kept ${D.two?"their secrets":"the secret"}, so the goat took the blame.`);m.className="mast";rk.className="rank";
@@ -308,8 +324,8 @@ function result(fin){
  const box=mk("div",null,"dstats");box.innerHTML=[[st.p,"played"],[Math.round(st.p?st.w/st.p*100:0)+"%","cracked"],[st.s,"streak"],[st.m,"best streak"]].map(a=>`<span><b>${a[0]}</b>${a[1]}</span>`).join("");
  const b=mk("button","Share result","dshare");b.onclick=async()=>{const t=shareText(),did=()=>{if(!DS.sh){DS.sh=1;dsave();count({shared:1})}};try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({text:t});did();return}await navigator.clipboard.writeText(t);did();b.textContent="Copied. Go tell someone."}catch(e){if(e.name=="AbortError")return;if(!$("dcopy")){const a=mk("textarea",t,"dcopy");a.readOnly=true;b.after(a);a.select()}}};
  const eg=[...D.pr.map(p=>p[0]),...D.ex.flat().filter(D.f)].slice(1,5).map(x=>x.toUpperCase()).join(", ");
- R0.replaceChildren(m,mk("h3",D.two?`${FOLK[D.p][0]} takes words that ${D.rule}. ${FOLK[D.two.p][0]} takes words that ${D.two.rule}.`:`${k} only takes words that ${D.rule}`),mk("p",D.two?`They both like ${eg}.`:`Like ${eg}.`),rk,td,box,b,mk("p","","dnext"));tick()}
-function tick(){const e=$("dnext");if(!e)return;const d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,h=x/36e5|0,p=v=>String(v).padStart(2,"0");e.textContent=dayNo()!=D.n?"There's a new rule. Go back to the menu to crack it.":`Next rule in ${h}:${p(x/6e4%60|0)}:${p(x/1e3%60|0)}`}
+ R0.replaceChildren(m,mk("h3",D.two?`${FOLK[D.p][0]} takes words that ${D.rule}. ${FOLK[D.two.p][0]} takes words that ${D.two.rule}.`:`${k} only takes words that ${D.rule}`),mk("p",D.two?`They both like ${eg}.`:`Like ${eg}.`),rk,td,...PAST?[mk("br")]:[box],b,mk("p","","dnext"));tick()}
+function tick(){const e=$("dnext");if(!e)return;if(PAST){e.textContent="From the archive, so your streak stays the same.";return}const d=new Date(),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d,h=x/36e5|0,p=v=>String(v).padStart(2,"0");e.textContent=dayNo()!=D.n?"There's a new rule. Go back to the menu to crack it.":`Next rule in ${h}:${p(x/6e4%60|0)}:${p(x/1e3%60|0)}`}
 setInterval(()=>{if($("daily").open&&D)tick()},1000);
 $("dform").onsubmit=e=>{e.preventDefault();wake();offer()};$("dcrack").onclick=exam;$("dty").onclick=()=>reply(1);$("dtn").onclick=()=>reply(0);$("dhint").onclick=()=>{if(nh()>2||DS.xa||over())return;DS.of.push("?");dsave();count({});dui();$("dmsg").textContent=line("h");if(!muted&&ac)babble(D.p,4)};$("dback").onclick=()=>$("daily").close();$("daily").addEventListener("close",menu);$("dq").onclick=()=>($("dhelp").showModal(),$("dhelp").scrollTop=0);$("dplay").onclick=()=>{$("dhelp").close();if(!over()&&$("daily").open&&!DS.xa&&fine())$("din").focus()};
 function dscene(t0){
@@ -389,6 +405,12 @@ function home(t0){
 function menu(){$("mDaily").textContent=dailyLabel();if(!$("intro").open)$("intro").showModal()}
 $("mDaily").onclick=openDaily;$("mHelp").onclick=()=>($("dhelp").showModal(),$("dhelp").scrollTop=0);$("intro").addEventListener("cancel",e=>e.preventDefault());
 let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;if($("story").open)tale(dt);else if($("daily").open)dscene(ts/1000);else home(ts/1000);requestAnimationFrame(loop)}
+// Archive: every rule before today's, by the player's own calendar
+function plist(){const t=dayNo(),P=pasts(),L=[];for(let n=t-1;n>0;n--){const s=sunday(n)?SUN[(n-8)/7%9]:0,w=s?[KEEP[s[0]],KEEP[s[3]]]:[KEEP[slot(n)[0]]],p=P[n]||{},li=document.createElement("li"),b=document.createElement("button"),mk=(g,x,c)=>{const e=document.createElement(g);e.textContent=x;if(c)e.className=c;return e},m=mk("span",w.map(i=>FOLK[i][0]).join(" and "));
+ m.append(mk("small",new Date(EPOCH+(n-1)*864e5).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC",...n>300?{year:"numeric"}:{}})));b.append(mk("b",n),m,mk("em",p.fin==1?"Cracked":p.fin==2?"Got away":p.of?"Unfinished":"Play",p.fin==1?"won":p.fin==2?"lost":""));b.dataset.n=n;b.onclick=()=>{wake();openPast(n)};li.append(b);L.push(li)}
+ $("plist").replaceChildren(...L);$("pmsg").textContent=L.length?"Play any rule you missed. These don't change your streak.":"No past rules yet. Come back tomorrow."}
+$("mPast").hidden=!!FAKE;$("mPast").onclick=()=>{plist();$("past").showModal();$("past").scrollTop=0};$("pback").onclick=()=>$("past").close();
+$("daily").addEventListener("close",()=>{if($("past").open){const n=D0;plist();const b=document.querySelector(`#plist [data-n="${n}"]`);if(b)b.focus()}});
 menu();requestAnimationFrame(t=>{last=t;loop(t)});
 }
 </script>
@@ -398,7 +420,7 @@ menu();requestAnimationFrame(t=>{last=t;loop(t)});
 count({view:1});document.addEventListener("visibilitychange",()=>{if(!document.hidden)count({view:1})});
 if(location.protocol=="https:"&&!me){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};const c=document.createElement("script");c.defer=true;c.src="/_vercel/insights/script.js";document.body.append(c)}}
 // The old address: once yesnt.org loads for this player, carry their streak over and send them there.
-if(location.hostname=="yesntgame.vercel.app"){const g=new Image();g.onload=()=>{if(document.querySelector("#daily[open],#story[open]"))return;const b={};try{for(const k of["yesntme","yesntmute","yesntseen","yesntopen"]){const v=localStorage.getItem(k);if(v!=null)b[k]=v}const d=localStorage.getItem("yesnt");if(d)b.d=JSON.parse(d)}catch(e){}
+if(location.hostname=="yesntgame.vercel.app"){const g=new Image();g.onload=()=>{if(document.querySelector("#daily[open],#story[open]"))return;const b={};try{for(const k of["yesntme","yesntmute","yesntseen","yesntopen"]){const v=localStorage.getItem(k);if(v!=null)b[k]=v}const d=localStorage.getItem("yesnt");if(d)b.d=JSON.parse(d);const p=localStorage.getItem("yesntpast");if(p)b.p=JSON.parse(p)}catch(e){}
 location.replace("https://yesnt.org/"+location.search+(Object.keys(b).length?"#save="+encodeURIComponent(JSON.stringify(b)):""))};g.src="https://yesnt.org/goat.svg?t="+Date.now()}
 </script>
 </body></html>
