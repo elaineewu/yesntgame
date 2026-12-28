@@ -73,7 +73,7 @@ main{max-width:1240px;margin:auto;padding:16px max(16px,2vw) 48px}
 #sdots{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:5px}#sdots i{flex:1;height:5px;background:#fff4d655}#sdots i.on{background:#fff4d6}
 </style>
 <dialog id="story" aria-label="The story of Tiny Town"><canvas id="sv" aria-hidden="true"></canvas><div id="sdots" aria-hidden="true"></div>
-<div id="sbar"><p id="scap" aria-live="polite"></p><div id="srow"><button id="sskip">Skip</button><button id="snext">Next</button><button id="sagain" hidden>Watch again</button><button class="go" id="splay" hidden>Play today's rule</button></div></div></dialog>
+<div id="sbar"><p id="scap" aria-live="polite"></p><div id="srow"><button id="sskip">Skip</button><button id="sback">Back</button><button id="snext">Next</button><button id="sagain" hidden>Watch again</button><button class="go" id="splay" hidden>Play today's rule</button></div></div></dialog>
 <script>
 {
 const DAY=55,H=228;
@@ -285,7 +285,7 @@ const TALE=[
  {d:5,z:1,cap:[[.2,"And if you can't?"],[1.9,"Well. Somebody has to take the blame."]],snd:[[3.4,()=>play("goat")]],
   cam:()=>[BK,"dusk",0],draw(X,B,t,w){[0,4,5,1].forEach((i,k)=>{const l=k<2,x=BK+(l?-1:1)*w*(k%2?.24:.4);man(o,i,X(x),B+20+k%2*8,t>1.7?(l?1:-1):(l?-1:1),0,t,t>1.7?-.5:0)});goat(X(BK),B+34,t>2.6&&t<3.3?-1:1)}}];
 function story(){wake();ST={n:0,t:0,end:0};$("story").showModal();$("sdots").innerHTML=TALE.map(()=>"<i></i>").join("");sgo(0);$("snext").focus()}
-function sgo(n){const e=n>=TALE.length;ST.end=e;if(!e){ST.n=n;ST.t=0;ST.f=0;ST.c=""}[...$("sdots").children].forEach((d,i)=>d.className=i<=ST.n?"on":"");$("snext").hidden=$("sskip").hidden=e;$("sagain").hidden=$("splay").hidden=!e;if(e){$("splay").textContent=dailyLabel();$("splay").focus()}else if(calm.matches)ST.t=TALE[n].d*.62}
+function sgo(n){const e=n>=TALE.length;ST.end=e;if(!e){ST.n=n;ST.t=0;ST.f=0;ST.c=""}[...$("sdots").children].forEach((d,i)=>d.className=i<=ST.n?"on":"");$("snext").hidden=$("sskip").hidden=e;$("sback").disabled=!e&&ST.n==0;$("sagain").hidden=$("splay").hidden=!e;if(e){$("splay").textContent=dailyLabel();$("splay").focus()}else if(calm.matches)ST.t=TALE[n].d*.62}
 function tale(dt){
  const T=TALE[ST.n],el=$("sv"),cw=innerWidth,chh=innerHeight,rt=Math.min(2,devicePixelRatio||1),z=(cw<600?2:Math.max(2,Math.round(cw/380)))+T.z,bar=$("sbar").offsetHeight,w=Math.ceil(cw/z),h=Math.ceil(chh/z),pw=Math.round(cw*rt),ph=Math.round(chh*rt);
  if(!calm.matches){ST.t+=dt;while(T.snd[ST.f]&&ST.t>=T.snd[ST.f][0])T.snd[ST.f++][1]();if(ST.t>T.d&&!ST.end){if(ST.n<TALE.length-1){sgo(ST.n+1);return}sgo(TALE.length)}}
@@ -296,7 +296,8 @@ function tale(dt){
  if(T.say){const a=T.say(t);if(a)bubble(k2,a[0],X(a[1]),B+a[2]-26,d,rt,fs,230,pw)}
  if(T.line){const k=calm.matches?3:Math.min(3,Math.max(0,(t-.3)/2.3|0));for(let i=cw<900?k:0;i<=k;i++)bubble(k2,LINE[i],X(BA+(i-1.5)*w*.24),B-4,d,rt,fs,cw<900?230:cw*.2,pw)}
  if(!calm.matches){const f=Math.max(0,T.cut&&TALE[ST.n-1].cut?0:1-t/.35,ST.n<TALE.length-1&&!(T.cut&&TALE[ST.n+1].cut)?1-(T.d-t)/.3:0);if(f>0){k2.fillStyle=`rgba(43,23,64,${Math.min(1,f)})`;k2.fillRect(0,0,pw,ph)}}}
-$("mTale").onclick=story;$("dtale").onclick=()=>{$("dhelp").close();story()};$("sskip").onclick=()=>$("story").close();$("snext").onclick=$("sv").onclick=()=>{if(!ST.end)sgo(ST.n+1)};$("sagain").onclick=()=>{sgo(0);$("snext").focus()};
+$("mTale").onclick=story;$("dtale").onclick=()=>{$("dhelp").close();story()};$("sskip").onclick=()=>$("story").close();$("snext").onclick=$("sv").onclick=()=>{if(!ST.end)sgo(ST.n+1)};const sback=()=>{if(ST.end)sgo(TALE.length-1);else if(ST.n)sgo(ST.n-1);if($("sback").disabled)$("snext").focus()};$("sback").onclick=sback;
+$("story").addEventListener("keydown",e=>{if(e.key=="ArrowLeft")sback();else if(e.key=="ArrowRight"&&!ST.end)sgo(ST.n+1)});$("sagain").onclick=()=>{sgo(0);$("snext").focus()};
 $("splay").onclick=()=>{$("story").close();if(!$("daily").open)openDaily()};// Title screen: neighbours bring Otis words. (His rule here is never explained. Try reading them backwards.)
 const SHOW=[["STRAW",1],["GRASS",0],["DRAWER",1],["SHELF",0],["STRESSED",1],["CALM",0],["PARTS",1],["PIECES",0]];
 function home(t0){
