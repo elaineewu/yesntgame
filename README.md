@@ -2,7 +2,7 @@
 
 A daily word game. One shopkeeper has a secret rule about words. Offer any word, get a yes or a no, and crack the rule.
 
-No build step: host the folder on any static host. Add rules to the `TALES` list in `index.html`. Sundays use the `SUN` list instead: two shopkeepers, two rules (preview one at `/?sunday`). `words.txt` is the dictionary (see `words-LICENSE.txt`).
+No build step: host the folder on any static host. The `TALES` list in `index.html` holds 54 rules, Monday to Saturday for nine weeks, each week going from gentle to hard; `SHOPS` says who hosts. Sundays use the `SUN` list instead: two shopkeepers, two rules (preview one at `/?sunday`). `words.txt` is the dictionary, where a trailing dot marks a rare word (see `words-LICENSE.txt`).
 
 Visits are counted with Vercel Web Analytics. Open the site with `?me` to leave a browser out.
 
