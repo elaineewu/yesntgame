@@ -37,6 +37,7 @@ module.exports = async (req, res) => {
     // Players can be a day ahead of or behind UTC.
     if (!b || !int(b.n, Math.max(1, now - 1), now + 1)) return res.status(400).end();
     const f = [];
+    if (b.open === 1) f.push(["open", 1]);
     if (b.start === 1) f.push(["start", 1]);
     if (b.end === "won" || b.end === "lost") {
       if (!int(b.words, 0, 10) || !int(b.hints, 0, 3) || !int(b.tries, 1, 2)) return res.status(400).end();

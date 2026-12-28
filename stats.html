@@ -2,14 +2,14 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#ffcf4a;color:#2b1740;font:500 16px/1.45 Figtree,system-ui,sans-serif}main{max-width:680px;margin:auto;padding:24px 14px 48px}h1{font-size:26px;margin:0 0 4px}p{margin:0 0 18px}
 #days{display:grid;gap:12px}article{background:#fffdf6;border:2px solid #2b1740;border-radius:4px;padding:14px}h2{font-size:18px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}h2 span{font-weight:500}
-dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}dl div{display:flex;flex-direction:column-reverse}dd{margin:0;font-size:24px;font-weight:700}dt{font-size:14px}.more{margin:12px 0 0;font-size:14px}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0}dl div{display:flex;flex-direction:column-reverse}dd{margin:0;font-size:24px;font-weight:700}dt{font-size:14px}.more{margin:12px 0 0;font-size:14px}
 </style></head><body><main><h1>Yesn't stats</h1><p id="msg">Loading…</p><div id="days"></div></main>
 <script>
 const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e},pc=(a,b)=>b?Math.min(100,Math.round(a/b*100))+"%":"0%",one=x=>String(Math.round(x*10)/10);
 fetch("/api/count",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(({ready,days})=>{
- $("msg").textContent=!ready?"The database isn't connected yet, so nothing is being counted.":days.length?"Totals only. Nobody is identified, and browsers opened with ?me are left out.":"Connected. Nobody has played since counting began.";
+ $("msg").textContent=!ready?"The database isn't connected yet, so nothing is being counted.":days.length?"Totals only. Nobody is identified, and browsers opened with ?me are left out.":"Connected. Nobody has visited since counting began.";
  for(const d of days){const g=k=>d[k]||0,fin=g("won")+g("lost"),a=el("article"),h=el("h2","#"+d.n),l=el("dl");h.append(el("span",new Date(Date.UTC(2026,11,26+d.n)).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"})));
-  for(const [t,v] of [["started",g("start")],["finished",fin],["cracked it",g("won")]]){const x=el("div");x.append(el("dt",t),el("dd",v));l.append(x)}a.append(h,l);
-  a.append(Object.assign(el("p",`${pc(fin,g("start"))} of starters finished. ${pc(g("won"),fin)} of finishers cracked it.`+(g("won")?` Winners averaged ${one(g("words")/g("won"))} words and ${one(g("hints")/g("won"))} hints, and ${pc(g("first"),g("won"))} got it on the first try.`:"")),{className:"more"}));$("days").append(a)}
+  for(const [t,v] of [["opened",g("open")],["started",g("start")],["finished",fin],["cracked it",g("won")]]){const x=el("div");x.append(el("dt",t),el("dd",v));l.append(x)}a.append(h,l);
+  a.append(Object.assign(el("p",(g("open")>=g("start")&&g("open")?`${pc(g("start"),g("open"))} of people who opened it started. `:"")+`${pc(fin,g("start"))} of starters finished. ${pc(g("won"),fin)} of finishers cracked it.`+(g("won")?` Winners averaged ${one(g("words")/g("won"))} words and ${one(g("hints")/g("won"))} hints, and ${pc(g("first"),g("won"))} got it on the first try.`:"")),{className:"more"}));$("days").append(a)}
 }).catch(()=>{$("msg").textContent="Couldn't load the stats. Refresh to try again."});
 </script></body></html>

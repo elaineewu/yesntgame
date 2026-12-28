@@ -201,8 +201,8 @@ function dload(){let o;try{o=JSON.parse(localStorage.getItem("yesnt"))}catch(e){
 let DS=dload();
 const dsave=()=>{try{localStorage.setItem("yesnt",JSON.stringify(DS))}catch(e){}},over=()=>!!DS.fin,nh=()=>DS.of.filter(x=>x=="?").length,kn=()=>FOLK[D.p][0],used=()=>DS.of.length-nh(),left=()=>MAXW-used();
 function today(){const n=dayNo();if(!D||D.n!=n)D=puzzle(n);if(DS.n!=n){DS.n=n;DS.of=[];DS.xi=0;DS.xa=null;DS.fin=0;DS.tr=0}}
-// Anonymous totals for /stats.html: one "started" and one "finished" per player per day.
-function count(o){try{if(location.protocol!="https:"&&!window.countTest||localStorage.getItem("yesntme"))return;if(!DS.tr){DS.tr=1;o.start=1;dsave()}else if(!o.end)return;fetch("/api/count",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({n:D.n,...o})}).catch(()=>{})}catch(e){}}
+// Anonymous totals for /stats.html: one "opened", one "started" and one "finished" per browser per day.
+function count(o){try{if(location.protocol!="https:"&&!window.countTest||navigator.webdriver&&!window.countTest||localStorage.getItem("yesntme"))return;const n=dayNo(),v=o.view;delete o.view;if(localStorage.getItem("yesntopen")!=n){localStorage.setItem("yesntopen",n);o.open=1}if(!v&&!DS.tr){DS.tr=1;o.start=1;dsave()}if(!o.open&&!o.start&&!o.end)return;fetch("/api/count",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({n:v?n:D.n,...o})}).catch(()=>{})}catch(e){}}
 function dailyLabel(){DS=dload();today();return over()?"See today's rule":DS.of.length||DS.xa?`Back to ${kn()}`:"Play today's rule"}
 const fine=()=>matchMedia("(pointer:fine)").matches;
 function openDaily(){today();seenN=DS.of.length;$("din").value="";$("dmsg").textContent="";$("dres").replaceChildren();$("daily").showModal();$("daily").scrollTop=0;dui();let k;try{k=localStorage.getItem("yesntseen");localStorage.setItem("yesntseen","1")}catch(e){}
@@ -321,6 +321,7 @@ menu();requestAnimationFrame(t=>{last=t;loop(t)});
 <script>
 // Visit counter (Vercel Web Analytics). Open the site once with ?me to leave this browser out, or ?notme to count it again.
 {const q=location.search;let me;try{if(/[?&]me\b/.test(q))localStorage.setItem("yesntme","1");if(/[?&]notme\b/.test(q))localStorage.removeItem("yesntme");me=localStorage.getItem("yesntme")}catch(e){}
+count({view:1});document.addEventListener("visibilitychange",()=>{if(!document.hidden)count({view:1})});
 if(location.protocol=="https:"&&!me){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};const c=document.createElement("script");c.defer=true;c.src="/_vercel/insights/script.js";document.body.append(c)}}
 </script>
 </body></html>
