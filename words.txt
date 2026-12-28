@@ -436,6 +436,7 @@ accomplished
 accomplishes
 accomplishing
 accomplishment
+accomplishments
 accord
 accordance
 accordant
@@ -572,6 +573,7 @@ acidulous
 acing
 acknowledge
 acknowledged
+acknowledgement
 acknowledges
 acknowledging
 acknowledgment
@@ -775,6 +777,7 @@ adduce
 adduced
 adduces
 adducing
+ade
 adenine
 adenocarcinoma
 adenoid
@@ -864,6 +867,7 @@ administrated
 administrates
 administrating
 administration
+administrations
 administrative
 administrator
 administrators
@@ -1058,7 +1062,9 @@ adviser
 advisers
 advises
 advising
+advisor
 advisories
+advisors
 advisory
 advocacy
 advocate
@@ -1389,6 +1395,7 @@ aiding
 aids
 aigrette
 aigrettes
+aikido
 ail
 ailed
 aileron
@@ -2163,6 +2170,7 @@ analysts
 analytic
 analytical
 analytically
+analytics
 analyzable
 analyze
 analyzed
@@ -2548,8 +2556,10 @@ anthracite
 anthrax
 anthropoid
 anthropoids
+anthropological
 anthropologist
 anthropology
+anthropomorphic
 anti
 antiabortion
 antiaircraft
@@ -2787,6 +2797,7 @@ apolitical
 apolitically
 apologetic
 apologetically
+apologetics
 apologia
 apologias
 apologies
@@ -2830,6 +2841,7 @@ apothegm
 apothegms
 apotheoses
 apotheosis
+app
 appal
 appall
 appalled
@@ -3005,6 +3017,7 @@ approbations
 appropriate
 appropriated
 appropriately
+appropriateness
 appropriates
 appropriating
 appropriation
@@ -4026,6 +4039,7 @@ aunt
 auntie
 aunties
 aunts
+aunty
 aura
 aural
 aurally
@@ -4077,6 +4091,7 @@ authorised
 authorises
 authorising
 authoritarian
+authoritarianism
 authoritarians
 authoritative
 authorities
@@ -4096,6 +4111,7 @@ autobahn
 autobahns
 autobiographer
 autobiographic
+autobiographical
 autobiography
 autoclave
 autoclaves
@@ -4365,6 +4381,7 @@ bacchanalians
 bacchanals
 baccy
 bachelor
+bachelorette
 bachelorhood
 bachelors
 bacillary
@@ -4521,6 +4538,7 @@ bacteriologist
 bacteriology
 bacterium
 bad
+badass
 badder
 baddest
 baddie
@@ -4745,6 +4763,8 @@ bandage
 bandaged
 bandages
 bandaging
+bandana
+bandanas
 bandanna
 bandannas
 bandbox
@@ -4752,6 +4772,8 @@ bandboxes
 bandeau
 bandeaux
 banded
+bandicoot
+bandicoots
 bandied
 bandier
 bandies
@@ -6309,6 +6331,7 @@ biographical
 biographically
 biographies
 biography
+biohazard
 biologic
 biological
 biologically
@@ -6791,6 +6814,7 @@ blockages
 blockbuster
 blockbusters
 blockbusting
+blockchain
 blocked
 blocker
 blockers
@@ -6975,6 +6999,7 @@ bluestocking
 bluestockings
 bluesy
 bluet
+bluetooth
 bluets
 bluff
 bluffed
@@ -7495,6 +7520,7 @@ bossiness
 bossing
 bossism
 bossy
+bot
 botanic
 botanical
 botanically
@@ -7633,6 +7659,8 @@ bowsprit
 bowsprits
 bowstring
 bowstrings
+bowtie
+bowties
 bowwow
 bowwows
 box
@@ -8365,6 +8393,8 @@ buckshot
 buckskin
 buckskins
 buckteeth
+buckthorn
+buckthorns
 bucktooth
 bucktoothed
 buckwheat
@@ -9034,6 +9064,7 @@ caddies
 caddish
 caddishly
 caddishness
+caddy
 caddying
 cadence
 cadenced
@@ -9057,6 +9088,8 @@ caduceus
 caesium
 caesura
 caesuras
+cafe
+cafes
 cafeteria
 cafeterias
 cafetiere
@@ -9268,6 +9301,8 @@ camelhair
 camellia
 camellias
 camels
+camembert
+camemberts
 cameo
 cameos
 camera
@@ -9280,6 +9315,7 @@ camerawork
 camiknickers
 camisole
 camisoles
+camo
 camouflage
 camouflaged
 camouflager
@@ -9426,6 +9462,8 @@ canniest
 cannily
 canniness
 canning
+cannoli
+cannolis
 cannon
 cannonade
 cannonaded
@@ -9583,11 +9621,13 @@ capped
 capping
 cappuccino
 cappuccinos
+capri
 caprice
 caprices
 capricious
 capriciously
 capriciousness
+capris
 caps
 capsicum
 capsicums
@@ -9642,7 +9682,11 @@ capture
 captured
 captures
 capturing
+capybara
+capybaras
 car
+caracal
+caracals
 carafe
 carafes
 caramel
@@ -9676,6 +9720,8 @@ carbohydrates
 carbolic
 carbon
 carbonaceous
+carbonara
+carbonaras
 carbonate
 carbonated
 carbonates
@@ -10371,6 +10417,8 @@ ceilidh
 ceilidhs
 ceiling
 ceilings
+celadon
+celadons
 celandine
 celeb
 celebrant
@@ -10619,6 +10667,7 @@ chagrin
 chagrined
 chagrining
 chagrins
+chai
 chain
 chained
 chaining
@@ -10641,6 +10690,7 @@ chairpersons
 chairs
 chairwoman
 chairwomen
+chais
 chaise
 chaises
 chalcedony
@@ -10801,11 +10851,15 @@ charabanc
 charabancs
 character
 characterful
+characterisation
 characterise
 characterised
 characterises
 characterising
 characteristic
+characteristically
+characteristics
+characterization
 characterize
 characterized
 characterizes
@@ -10909,6 +10963,7 @@ chastity
 chasuble
 chasubles
 chat
+chatbot
 chateaus
 chatline
 chatlines
@@ -11429,6 +11484,8 @@ choreography
 chores
 chorister
 choristers
+chorizo
+chorizos
 choroid
 choroids
 chortle
@@ -11480,6 +11537,7 @@ chronicling
 chronograph
 chronographs
 chronological
+chronologically
 chronologies
 chronologist
 chronologists
@@ -11564,6 +11622,8 @@ churner
 churners
 churning
 churns
+churro
+churros
 chute
 chutes
 chutney
@@ -11608,6 +11668,7 @@ cine
 cinema
 cinemas
 cinematic
+cinematographer
 cinematography
 cinnabar
 cinnamon
@@ -11715,6 +11776,7 @@ citrons
 citrus
 citruses
 city
+cityscape
 citywide
 civet
 civets
@@ -12002,6 +12064,8 @@ clew
 clewed
 clewing
 clews
+cliche
+cliches
 click
 clickable
 clicked
@@ -13032,6 +13096,7 @@ commercialise
 commercialised
 commercialises
 commercialism
+commercialization
 commercialize
 commercialized
 commercializes
@@ -13225,6 +13290,7 @@ competition
 competitions
 competitive
 competitively
+competitiveness
 competitor
 competitors
 compilation
@@ -13701,6 +13767,7 @@ confidence
 confidences
 confident
 confidential
+confidentiality
 confidentially
 confidently
 confider
@@ -13773,6 +13840,7 @@ confounds
 confraternity
 confront
 confrontation
+confrontational
 confrontations
 confronted
 confronting
@@ -13824,6 +13892,7 @@ congratulated
 congratulates
 congratulating
 congratulation
+congratulations
 congratulatory
 congregant
 congregants
@@ -13986,6 +14055,7 @@ consequently
 conservancies
 conservancy
 conservation
+conservationist
 conservatism
 conservative
 conservatively
@@ -14099,6 +14169,7 @@ constitutes
 constituting
 constitution
 constitutional
+constitutionally
 constitutions
 constitutive
 constrain
@@ -14704,6 +14775,7 @@ corkscrew
 corkscrewed
 corkscrewing
 corkscrews
+corky
 corm
 cormorant
 cormorants
@@ -14721,6 +14793,7 @@ corneal
 corneas
 corned
 corner
+cornerback
 cornered
 cornering
 corners
@@ -15063,6 +15136,7 @@ counterblasts
 counterclaim
 counterclaimed
 counterclaims
+counterclockwise
 counterculture
 countered
 counterexample
@@ -15076,6 +15150,7 @@ counterfeits
 counterfoil
 counterfoils
 countering
+counterintuitive
 counterman
 countermand
 countermanded
@@ -15099,6 +15174,7 @@ counterpoise
 counterpoised
 counterpoises
 counterpoising
+counterproductive
 counters
 countersign
 countersigned
@@ -15114,6 +15190,9 @@ counterstrokes
 countersunk
 countertenor
 countertenors
+counterterrorism
+countertop
+countertops
 countervail
 countervailed
 countervailing
@@ -15456,6 +15535,8 @@ cravings
 craw
 crawdad
 crawdads
+crawfish
+crawfishes
 crawl
 crawled
 crawler
@@ -15757,6 +15838,7 @@ croakiest
 croaking
 croaks
 croaky
+croc
 crochet
 crocheted
 crocheter
@@ -15769,6 +15851,7 @@ crockery
 crocks
 crocodile
 crocodiles
+crocs
 crocus
 crocuses
 croft
@@ -15879,6 +15962,8 @@ croupier
 croupiers
 croupiest
 croupy
+crouton
+croutons
 crow
 crowbar
 crowbars
@@ -16025,6 +16110,8 @@ cryosurgery
 crypt
 cryptic
 cryptically
+crypto
+cryptocurrency
 cryptogram
 cryptograms
 cryptographer
@@ -16407,12 +16494,14 @@ cutworm
 cutworms
 cyan
 cyanide
+cyber
 cyberbullies
 cyberbully
 cybernetic
 cybernetics
 cyberpunk
 cyberpunks
+cybersecurity
 cybersex
 cyberspace
 cyborg
@@ -18870,6 +18959,7 @@ differentials
 differentiate
 differentiated
 differentiates
+differentiation
 differently
 differing
 differs
@@ -19085,6 +19175,7 @@ dip
 diphtheria
 diphthong
 diphthongs
+diplodocus
 diploid
 diploids
 diploma
@@ -19501,6 +19592,7 @@ disencumbered
 disencumbering
 disencumbers
 disenfranchise
+disenfranchised
 disengage
 disengaged
 disengagement
@@ -19612,6 +19704,7 @@ dishy
 disillusion
 disillusioned
 disillusioning
+disillusionment
 disillusions
 disincentive
 disincentives
@@ -19832,6 +19925,8 @@ dispraising
 disproof
 disproofs
 disproportion
+disproportionate
+disproportionately
 disproportions
 disprovable
 disprove
@@ -19852,6 +19947,7 @@ disputer
 disputers
 disputes
 disputing
+disqualification
 disqualified
 disqualifies
 disqualify
@@ -19889,6 +19985,8 @@ disruptions
 disruptive
 disruptively
 disrupts
+diss
+dissatisfaction
 dissatisfied
 dissatisfies
 dissatisfy
@@ -20127,6 +20225,7 @@ divers
 diverse
 diversely
 diverseness
+diversification
 diversified
 diversifies
 diversify
@@ -20308,10 +20407,12 @@ dogged
 doggedly
 doggedness
 doggerel
+doggie
 doggier
 doggies
 doggiest
 dogging
+doggo
 doggone
 doggoner
 doggones
@@ -20452,6 +20553,8 @@ donnybrooks
 donor
 donors
 dons
+donut
+donuts
 doodad
 doodads
 doodah
@@ -21210,6 +21313,8 @@ duffers
 duffing
 duffs
 dug
+dugong
+dugongs
 dugout
 dugouts
 duh
@@ -21232,6 +21337,7 @@ dulls
 dully
 duly
 dumb
+dumbass
 dumbbell
 dumbbells
 dumber
@@ -21433,6 +21539,7 @@ dysphoric
 dysprosium
 dystonia
 dystopia
+dystopian
 each
 eager
 eagerer
@@ -21567,6 +21674,8 @@ ebbing
 ebbs
 ebonies
 ebony
+ebook
+ebooks
 ebullience
 ebullient
 ebulliently
@@ -21591,6 +21700,8 @@ echoes
 echoic
 echoing
 echolocation
+eclair
+eclairs
 eclectic
 eclectically
 eclecticism
@@ -21804,6 +21915,8 @@ effusions
 effusive
 effusively
 effusiveness
+eft
+efts
 egad
 egalitarian
 egalitarianism
@@ -21987,6 +22100,7 @@ electrolyte
 electrolytes
 electrolytic
 electromagnet
+electromagnetic
 electromagnets
 electromotive
 electron
@@ -22959,6 +23073,7 @@ enthusiasm
 enthusiasms
 enthusiast
 enthusiastic
+enthusiastically
 enthusiasts
 enthusing
 entice
@@ -23019,7 +23134,9 @@ entrenching
 entrenchment
 entrenchments
 entrepreneur
+entrepreneurial
 entrepreneurs
+entrepreneurship
 entries
 entropy
 entrust
@@ -23072,6 +23189,10 @@ enviously
 enviousness
 environment
 environmental
+environmentalism
+environmentalist
+environmentalists
+environmentally
 environments
 environs
 envisage
@@ -23497,6 +23618,7 @@ estuaries
 estuary
 eta
 etas
+etcetera
 etch
 etched
 etcher
@@ -23514,6 +23636,7 @@ ethanol
 ether
 ethereal
 ethereally
+ethernet
 ethic
 ethical
 ethically
@@ -23701,6 +23824,7 @@ everyday
 everyone
 everyplace
 everything
+everytime
 everywhere
 eves
 evict
@@ -24190,6 +24314,7 @@ experiential
 experiment
 experimental
 experimentally
+experimentation
 experimented
 experimenter
 experimenters
@@ -24435,6 +24560,7 @@ extractive
 extractor
 extractors
 extracts
+extracurricular
 extraditable
 extradite
 extradited
@@ -24449,6 +24575,7 @@ extramural
 extraneous
 extraneously
 extraordinaire
+extraordinarily
 extraordinary
 extrapolate
 extrapolated
@@ -24458,6 +24585,7 @@ extrapolation
 extrapolations
 extras
 extrasensory
+extraterrestrial
 extravagance
 extravagances
 extravagant
@@ -24546,6 +24674,7 @@ eyeopening
 eyepiece
 eyepieces
 eyes
+eyeshadow
 eyesight
 eyesore
 eyesores
@@ -24579,6 +24708,7 @@ facecloth
 facecloths
 faced
 faceless
+facelift
 facepalm
 facepalmed
 facepalming
@@ -24711,6 +24841,8 @@ fairways
 fairy
 fairyland
 fairylands
+fairytale
+fairytales
 faith
 faithful
 faithfully
@@ -24730,6 +24862,8 @@ fakes
 faking
 fakir
 fakirs
+falafel
+falafels
 falcon
 falconer
 falconers
@@ -25415,6 +25549,8 @@ fewness
 fey
 fez
 fezzes
+fiance
+fiancee
 fiasco
 fiascoes
 fiat
@@ -27527,6 +27663,8 @@ frisks
 frisky
 frisson
 frissons
+frittata
+frittatas
 fritter
 frittered
 frittering
@@ -27590,6 +27728,7 @@ frontierswomen
 fronting
 frontispiece
 frontispieces
+frontline
 fronts
 frontward
 frontwards
@@ -28111,7 +28250,9 @@ gamekeeper
 gamekeepers
 gamely
 gameness
+gameplay
 gamer
+gamers
 games
 gamesmanship
 gamest
@@ -28285,6 +28426,7 @@ gassing
 gassy
 gastric
 gastritis
+gastrointestinal
 gastronome
 gastronomes
 gastronomic
@@ -28426,6 +28568,8 @@ geisha
 gel
 gelatin
 gelatinous
+gelato
+gelatos
 gelcap
 geld
 gelded
@@ -29136,8 +29280,10 @@ glumness
 gluon
 gluons
 glut
+glute
 gluten
 glutenous
+glutes
 glutinous
 glutinously
 gluts
@@ -29295,6 +29441,7 @@ goldfinch
 goldfinches
 goldfish
 goldfishes
+goldilocks
 goldmine
 goldmines
 golds
@@ -29329,6 +29476,7 @@ gonorrhea
 gonorrheal
 gonorrhoea
 gonorrhoeal
+gonzo
 goo
 goober
 goobers
@@ -29363,6 +29511,8 @@ googles
 googlies
 googling
 googly
+googol
+googols
 gooier
 gooiest
 gook
@@ -29441,6 +29591,8 @@ gotta
 gotten
 gouache
 gouaches
+gouda
+goudas
 gouge
 gouged
 gouger
@@ -29557,6 +29709,7 @@ grammatical
 grammatically
 gramophone
 gramophones
+gramps
 grampus
 grampuses
 grams
@@ -29564,6 +29717,7 @@ gran
 granaries
 granary
 grand
+grandad
 grandam
 grandams
 grandaunt
@@ -29594,6 +29748,7 @@ grandiosity
 grandly
 grandma
 grandmas
+grandmaster
 grandmother
 grandmotherly
 grandmothers
@@ -30826,6 +30981,7 @@ handmaid
 handmaiden
 handmaidens
 handmaids
+handoff
 handout
 handouts
 handover
@@ -31085,6 +31241,8 @@ harshest
 harshly
 harshness
 hart
+hartebeest
+hartebeests
 harts
 harvest
 harvested
@@ -31340,6 +31498,8 @@ headset
 headsets
 headship
 headships
+headshot
+headshots
 headshrinker
 headshrinkers
 headsman
@@ -31402,6 +31562,8 @@ heartaches
 heartbeat
 heartbeats
 heartbreak
+heartbreaker
+heartbreakers
 heartbreaking
 heartbreaks
 heartbroken
@@ -32072,6 +32234,8 @@ hitchhiking
 hitching
 hither
 hitherto
+hitman
+hitmen
 hits
 hitter
 hitters
@@ -32355,6 +32519,7 @@ homographs
 homologous
 homonym
 homonyms
+homophobe
 homophobia
 homophobic
 homophone
@@ -32535,6 +32700,8 @@ hormonal
 hormone
 hormones
 horn
+hornbeam
+hornbeams
 hornblende
 horned
 hornet
@@ -32636,6 +32803,7 @@ hospitalised
 hospitalises
 hospitalising
 hospitality
+hospitalization
 hospitalize
 hospitalized
 hospitalizes
@@ -32674,6 +32842,8 @@ hotbox
 hotboxes
 hotcake
 hotcakes
+hotdog
+hotdogs
 hotel
 hotelier
 hoteliers
@@ -32691,6 +32861,8 @@ hothouse
 hothouses
 hotkey
 hotkeys
+hotline
+hotlines
 hotly
 hotness
 hotplate
@@ -32700,6 +32872,8 @@ hotpots
 hots
 hotshot
 hotshots
+hotspot
+hotspots
 hotted
 hotter
 hottest
@@ -32784,6 +32958,8 @@ hove
 hovel
 hovels
 hover
+hoverboard
+hoverboards
 hovercraft
 hovered
 hovering
@@ -33219,6 +33395,7 @@ hypermarket
 hypermarkets
 hypermedia
 hypersensitive
+hypersensitivity
 hyperspace
 hypertension
 hypertensive
@@ -34155,6 +34332,7 @@ inappreciable
 inappreciably
 inapproachable
 inappropriate
+inappropriately
 inapt
 inaptly
 inaptness
@@ -34325,6 +34503,7 @@ incommunicable
 incommunicado
 incomparable
 incomparably
+incompatibility
 incompatible
 incompatibles
 incompatibly
@@ -34336,6 +34515,7 @@ incompetents
 incomplete
 incompletely
 incompleteness
+incomprehensible
 inconceivable
 inconceivably
 inconclusive
@@ -34344,6 +34524,7 @@ incongruities
 incongruity
 incongruous
 incongruously
+inconsequential
 inconsiderable
 inconsiderate
 inconsistency
@@ -34555,6 +34736,7 @@ indiscreetly
 indiscretion
 indiscretions
 indiscriminate
+indiscriminately
 indispensable
 indispensables
 indispensably
@@ -34568,6 +34750,7 @@ indissolubly
 indistinct
 indistinctly
 indistinctness
+indistinguishable
 indite
 indited
 indites
@@ -34642,6 +34825,7 @@ industrialises
 industrialism
 industrialist
 industrialists
+industrialization
 industrialize
 industrialized
 industrializes
@@ -35364,6 +35548,7 @@ instances
 instancing
 instant
 instantaneous
+instantaneously
 instanter
 instantiate
 instantiated
@@ -35406,6 +35591,7 @@ institutes
 instituting
 institution
 institutional
+institutionalized
 institutions
 instruct
 instructed
@@ -35422,6 +35608,7 @@ instrument
 instrumental
 instrumentally
 instrumentals
+instrumentation
 instrumented
 instrumenting
 instruments
@@ -35570,6 +35757,8 @@ intercessor
 intercessors
 intercessory
 interchange
+interchangeable
+interchangeably
 interchanged
 interchanges
 interchanging
@@ -35578,15 +35767,19 @@ intercom
 intercoms
 interconnect
 interconnected
+interconnection
 interconnects
+intercontinental
 intercourse
 intercultural
+interdependence
 interdependent
 interdict
 interdicted
 interdicting
 interdiction
 interdicts
+interdisciplinary
 interest
 interested
 interesting
@@ -35700,6 +35893,7 @@ internalizing
 internally
 internals
 international
+internationally
 internationals
 internecine
 interned
@@ -35731,6 +35925,7 @@ interposing
 interposition
 interpret
 interpretation
+interpretations
 interpretative
 interpreted
 interpreter
@@ -35894,6 +36089,7 @@ intriguing
 intriguingly
 intrinsic
 intrinsically
+intro
 introduce
 introduced
 introduces
@@ -36546,6 +36742,7 @@ jelled
 jellied
 jellies
 jelling
+jello
 jells
 jelly
 jellybean
@@ -36966,6 +37163,7 @@ jumpily
 jumpiness
 jumping
 jumps
+jumpstart
 jumpsuit
 jumpsuits
 jumpy
@@ -37097,6 +37295,8 @@ kayoing
 kayos
 kazoo
 kazoos
+kea
+keas
 kebab
 kebabs
 kedgeree
@@ -37304,6 +37504,7 @@ kilt
 kilted
 kilter
 kilts
+kimchi
 kimono
 kimonos
 kin
@@ -37550,8 +37751,12 @@ koalas
 kohl
 kohlrabi
 kohlrabies
+koi
+kois
 kola
 kolas
+kombucha
+kombuchas
 kook
 kookaburra
 kookaburras
@@ -37584,6 +37789,8 @@ ks
 kuchen
 kuchens
 kudos
+kudu
+kudus
 kudzu
 kudzus
 kumquat
@@ -37626,6 +37833,8 @@ labourers
 labouring
 labours
 laboursaving
+labrador
+labradors
 labs
 laburnum
 laburnums
@@ -38038,6 +38247,8 @@ latitude
 latitudes
 latitudinal
 latitudinarian
+latke
+latkes
 latrine
 latrines
 lats
@@ -38687,6 +38898,7 @@ liberation
 liberator
 liberators
 libertarian
+libertarianism
 libertarians
 liberties
 libertine
@@ -38802,6 +39014,8 @@ ligatured
 ligatures
 ligaturing
 light
+lightbulb
+lightbulbs
 lighted
 lighten
 lightened
@@ -39306,6 +39520,8 @@ locavores
 loci
 lock
 lockable
+lockdown
+lockdowns
 locked
 locker
 lockers
@@ -39556,6 +39772,8 @@ lordships
 lore
 lorgnette
 lorgnettes
+lorikeet
+lorikeets
 loris
 lorises
 lorn
@@ -39907,6 +40125,8 @@ luxuriousness
 luxury
 lyceum
 lyceums
+lychee
+lychees
 lychgate
 lychgates
 lye
@@ -39957,8 +40177,10 @@ macadamizes
 macadamizing
 macaque
 macaques
+macaron
 macaroni
 macaronis
+macarons
 macaroon
 macaroons
 macaw
@@ -40404,6 +40626,7 @@ mane
 maned
 manes
 maneuver
+maneuverability
 maneuverable
 maneuvered
 maneuvering
@@ -40914,6 +41137,8 @@ matchmakers
 matchmaking
 matchstick
 matchsticks
+matchup
+matchups
 matchwood
 mate
 mated
@@ -40946,6 +41171,7 @@ mathematically
 mathematician
 mathematicians
 mathematics
+maths
 mating
 matins
 matres
@@ -41244,6 +41470,8 @@ meeker
 meekest
 meekly
 meekness
+meerkat
+meerkats
 meerschaum
 meerschaums
 meet
@@ -41302,6 +41530,7 @@ melanges
 melanin
 melanoma
 melanomas
+melatonin
 meld
 melded
 melding
@@ -41341,6 +41570,7 @@ meltdowns
 melted
 melting
 melts
+mem
 member
 members
 membership
@@ -41525,6 +41755,8 @@ meritocratic
 meritorious
 meritoriously
 merits
+merlot
+merlots
 mermaid
 mermaids
 merman
@@ -42474,6 +42706,7 @@ misnames
 misnaming
 misnomer
 misnomers
+miso
 misogamist
 misogamists
 misogamy
@@ -42482,6 +42715,7 @@ misogynistic
 misogynists
 misogynous
 misogyny
+misos
 misplace
 misplaced
 misplacement
@@ -42515,6 +42749,7 @@ misreported
 misreporting
 misreports
 misrepresent
+misrepresentation
 misrepresented
 misrepresents
 misrule
@@ -42612,6 +42847,8 @@ mistype
 mistypes
 mistyping
 misunderstand
+misunderstanding
+misunderstandings
 misunderstands
 misunderstood
 misuse
@@ -42662,12 +42899,14 @@ mkay
 mnemonic
 mnemonically
 mnemonics
+moa
 moan
 moaned
 moaner
 moaners
 moaning
 moans
+moas
 moat
 moated
 moats
@@ -42832,6 +43071,9 @@ moisturizer
 moisturizers
 moisturizes
 moisturizing
+mojito
+mojitos
+mojo
 molar
 molars
 molasses
@@ -42903,6 +43145,7 @@ momentously
 momentousness
 moments
 momentum
+momma
 mommies
 mommy
 moms
@@ -43648,6 +43891,7 @@ multichannel
 multicolored
 multicoloured
 multicultural
+multiculturalism
 multifaceted
 multifamily
 multifarious
@@ -44355,6 +44599,8 @@ needlework
 needling
 needs
 needy
+neem
+neems
 nefarious
 nefariously
 nefariousness
@@ -44523,6 +44769,8 @@ neurology
 neuron
 neuronal
 neurons
+neuroscience
+neuroscientist
 neuroses
 neurosis
 neurosurgeon
@@ -44788,6 +45036,8 @@ nipple
 nipples
 nippy
 nips
+niqab
+niqabs
 nirvana
 nisei
 nit
@@ -45286,6 +45536,7 @@ nosediving
 nosegay
 nosegays
 noses
+nosey
 nosh
 noshed
 nosher
@@ -45374,6 +45625,7 @@ notions
 notoriety
 notorious
 notoriously
+notwithstanding
 nougat
 nougats
 nought
@@ -45678,6 +45930,7 @@ obituaries
 obituary
 object
 objected
+objectification
 objectified
 objectifies
 objectify
@@ -46040,6 +46293,7 @@ officiousness
 offing
 offings
 offish
+offline
 offload
 offloaded
 offloading
@@ -46047,6 +46301,7 @@ offloads
 offprint
 offprints
 offs
+offseason
 offset
 offsets
 offsetting
@@ -46200,6 +46455,8 @@ onerously
 onerousness
 ones
 oneself
+onesie
+onesies
 onetime
 ongoing
 onion
@@ -46232,6 +46489,7 @@ ontology
 onus
 onuses
 onward
+onwards
 onyx
 onyxes
 oodles
@@ -46440,6 +46698,8 @@ orbiting
 orbits
 orbs
 orc
+orca
+orcas
 orchard
 orchards
 orchestra
@@ -46612,6 +46872,8 @@ orthopedic
 orthopedics
 orthopedist
 orthopedists
+oryx
+oryxes
 orzo
 oscillate
 oscillated
@@ -47622,6 +47884,7 @@ oxygenating
 oxygenation
 oxymora
 oxymoron
+oxytocin
 oyster
 oysters
 ozone
@@ -47960,6 +48223,8 @@ panellists
 panels
 panes
 pang
+pangolin
+pangolins
 pangs
 panhandle
 panhandled
@@ -48284,6 +48549,8 @@ parlors
 parlour
 parlours
 parlous
+parmesan
+parmesans
 parmigiana
 parochial
 parochialism
@@ -49052,7 +49319,9 @@ penmanship
 penmen
 pennant
 pennants
+penne
 penned
+pennes
 pennies
 penniless
 penning
@@ -49667,6 +49936,7 @@ pharisee
 pharisees
 pharmaceutic
 pharmaceutical
+pharmaceuticals
 pharmaceutics
 pharmacies
 pharmacist
@@ -49739,6 +50009,7 @@ philosopher
 philosophers
 philosophic
 philosophical
+philosophically
 philosophies
 philosophise
 philosophised
@@ -49769,6 +50040,7 @@ phlegmatic
 phlegmatically
 phloem
 phlox
+pho
 phobia
 phobias
 phobic
@@ -49815,6 +50087,7 @@ phonology
 phony
 phonying
 phooey
+phos
 phosphate
 phosphates
 phosphor
@@ -49867,6 +50140,7 @@ photosynthesis
 photosynthetic
 phototropic
 phototropism
+photovoltaic
 phrasal
 phrase
 phrasebook
@@ -50203,6 +50477,7 @@ pinkness
 pinko
 pinkos
 pinks
+pinky
 pinnacle
 pinnacles
 pinnate
@@ -50607,6 +50882,7 @@ playhouses
 playing
 playlist
 playlists
+playmaker
 playmate
 playmates
 playoff
@@ -50991,6 +51267,8 @@ polemically
 polemicist
 polemicists
 polemics
+polenta
+polentas
 poles
 polestar
 polestars
@@ -51295,6 +51573,8 @@ popping
 poppy
 poppycock
 pops
+popsicle
+popsicles
 populace
 populaces
 popular
@@ -51444,6 +51724,7 @@ positives
 positivism
 positivist
 positivists
+positivity
 positron
 positrons
 posits
@@ -52644,6 +52925,7 @@ proconsuls
 procrastinate
 procrastinated
 procrastinates
+procrastination
 procrastinator
 procreate
 procreated
@@ -52710,6 +52992,7 @@ professes
 professing
 profession
 professional
+professionalism
 professionally
 professionals
 professions
@@ -53057,6 +53340,8 @@ proscribing
 proscription
 proscriptions
 prose
+prosecco
+proseccos
 prosecute
 prosecuted
 prosecutes
@@ -53339,6 +53624,7 @@ psychogenic
 psychokinesis
 psychokinetic
 psychological
+psychologically
 psychologies
 psychologist
 psychologists
@@ -54144,6 +54430,8 @@ quintessences
 quintessential
 quintet
 quintets
+quintillion
+quintillions
 quints
 quintuple
 quintupled
@@ -54202,6 +54490,8 @@ quoit
 quoited
 quoiting
 quoits
+quoll
+quolls
 quondam
 quorate
 quorum
@@ -54285,8 +54575,10 @@ racking
 racks
 raconteur
 raconteurs
+racquet
 racquetball
 racquetballs
+racquets
 racy
 radar
 radars
@@ -54447,6 +54739,8 @@ raindrops
 rained
 rainfall
 rainfalls
+rainforest
+rainforests
 rainier
 rainiest
 raining
@@ -54492,6 +54786,8 @@ rambunctious
 rambunctiously
 ramekin
 ramekins
+ramen
+ramens
 ramie
 ramification
 ramifications
@@ -55399,6 +55695,7 @@ recommencing
 recommend
 recommendable
 recommendation
+recommendations
 recommended
 recommending
 recommends
@@ -55740,6 +56037,7 @@ redivide
 redivided
 redivides
 redividing
+redline
 redlining
 redneck
 rednecks
@@ -56477,6 +56775,7 @@ relapse
 relapsed
 relapses
 relapsing
+relatable
 relate
 related
 relatedness
@@ -57050,7 +57349,9 @@ reprehensibly
 reprehension
 represent
 representation
+representations
 representative
+representatives
 represented
 representing
 represents
@@ -57403,6 +57704,7 @@ resource
 resourced
 resourceful
 resourcefully
+resourcefulness
 resources
 resourcing
 resow
@@ -57449,6 +57751,7 @@ responding
 responds
 response
 responses
+responsibilities
 responsibility
 responsible
 responsibly
@@ -57766,6 +58069,7 @@ retrospected
 retrospecting
 retrospection
 retrospective
+retrospectively
 retrospectives
 retrospects
 retrovirus
@@ -58542,6 +58846,8 @@ roisterers
 roistering
 roisters
 role
+roleplay
+roleplaying
 roles
 roll
 rollback
@@ -58773,6 +59079,7 @@ roundish
 roundly
 roundness
 rounds
+roundtable
 roundup
 roundups
 roundworm
@@ -59580,6 +59887,7 @@ sashayed
 sashaying
 sashays
 sashes
+sashimi
 sass
 sassafras
 sassafrases
@@ -59782,6 +60090,7 @@ scads
 scaffold
 scaffolding
 scaffolds
+scalable
 scalar
 scalars
 scalawag
@@ -60424,6 +60733,7 @@ scrums
 scrunch
 scrunched
 scrunches
+scrunchie
 scrunchies
 scrunching
 scrunchy
@@ -60615,6 +60925,8 @@ seasoning
 seasonings
 seasons
 seat
+seatbelt
+seatbelts
 seated
 seating
 seatmate
@@ -60831,6 +61143,8 @@ segued
 segueing
 segues
 seguing
+segway
+segways
 seigneur
 seigneurs
 seignior
@@ -61222,6 +61536,8 @@ serrations
 serried
 serum
 serums
+serval
+servals
 servant
 servants
 serve
@@ -61287,6 +61603,7 @@ setts
 setup
 setups
 seven
+sevenfold
 sevens
 seventeen
 seventeens
@@ -61792,6 +62109,7 @@ shit
 shitfaced
 shithead
 shitheads
+shitless
 shitload
 shits
 shitted
@@ -61827,6 +62145,7 @@ shoddily
 shoddiness
 shoddy
 shoe
+shoebox
 shoehorn
 shoehorned
 shoehorning
@@ -63442,6 +63761,8 @@ smoothing
 smoothly
 smoothness
 smooths
+smore
+smores
 smote
 smother
 smothered
@@ -64215,6 +64536,8 @@ sot
 sots
 sottish
 sou
+souffle
+souffles
 sough
 soughed
 soughing
@@ -65502,6 +65825,7 @@ standardise
 standardised
 standardises
 standardising
+standardization
 standardize
 standardized
 standardizes
@@ -65589,6 +65913,8 @@ starriest
 starring
 starry
 stars
+starship
+starships
 starstruck
 start
 started
@@ -65692,6 +66018,7 @@ staved
 staves
 staving
 stay
+staycation
 stayed
 stayer
 stayers
@@ -66223,6 +66550,8 @@ storyboard
 storyboards
 storybook
 storybooks
+storyline
+storylines
 storyteller
 storytellers
 storytelling
@@ -67092,6 +67421,7 @@ suctions
 sudden
 suddenly
 suddenness
+sudoku
 suds
 sudsier
 sudsiest
@@ -67518,6 +67848,7 @@ supple
 supplement
 supplemental
 supplementary
+supplementation
 supplemented
 supplementing
 supplements
@@ -67739,11 +68070,14 @@ sustains
 sustenance
 sutler
 sutlers
+sutra
 suttee
 suture
 sutured
 sutures
 suturing
+suv
+suvs
 suzerain
 suzerains
 suzerainty
@@ -68126,6 +68460,7 @@ synchronise
 synchronised
 synchronises
 synchronising
+synchronization
 synchronize
 synchronized
 synchronizes
@@ -68313,6 +68648,7 @@ tad
 tadpole
 tadpoles
 tads
+taekwondo
 taffeta
 taffies
 taffrail
@@ -68369,6 +68705,7 @@ taints
 take
 takeaway
 takeaways
+takedown
 taken
 takeoff
 takeoffs
@@ -68436,8 +68773,10 @@ tamale
 tamales
 tamarack
 tamaracks
+tamarin
 tamarind
 tamarinds
+tamarins
 tambourine
 tambourines
 tame
@@ -68623,6 +68962,8 @@ tars
 tarsal
 tarsals
 tarsi
+tarsier
+tarsiers
 tarsus
 tart
 tartan
@@ -68852,6 +69193,7 @@ teat
 teatime
 teatimes
 teats
+tech
 techie
 techies
 technetium
@@ -68872,6 +69214,7 @@ technocrat
 technocratic
 technocrats
 technological
+technologically
 technologies
 technologist
 technologists
@@ -68898,6 +69241,7 @@ teeming
 teems
 teen
 teenage
+teenaged
 teenager
 teenagers
 teenier
@@ -68929,6 +69273,7 @@ telecaster
 telecasters
 telecasting
 telecasts
+telecommunications
 telecommute
 telecommuted
 telecommuter
@@ -70420,6 +70765,8 @@ toolkit
 toolmaker
 toolmakers
 tools
+toon
+toons
 toot
 tooted
 tooter
@@ -70583,6 +70930,7 @@ totaling
 totalisator
 totalisators
 totalitarian
+totalitarianism
 totalitarians
 totalities
 totality
@@ -70831,6 +71179,7 @@ trailblazing
 trailed
 trailer
 trailers
+trailhead
 trailing
 trails
 train
@@ -70932,6 +71281,7 @@ transcendent
 transcendental
 transcending
 transcends
+transcontinental
 transcribe
 transcribed
 transcriber
@@ -70970,6 +71320,7 @@ transfixing
 transform
 transformable
 transformation
+transformations
 transformed
 transformer
 transformers
@@ -71027,6 +71378,7 @@ translated
 translates
 translating
 translation
+translational
 translations
 translator
 translators
@@ -71081,6 +71433,7 @@ transpired
 transpires
 transpiring
 transplant
+transplantation
 transplanted
 transplanting
 transplants
@@ -71349,6 +71702,7 @@ tributes
 trice
 tricentennial
 tricentennials
+tricep
 triceps
 tricepses
 triceratops
@@ -71858,6 +72212,8 @@ tunnels
 tunnies
 tunny
 tuns
+tupelo
+tupelos
 tuple
 tuples
 tuppence
@@ -72208,6 +72564,8 @@ ubiquitously
 ubiquity
 udder
 udders
+udon
+udons
 ufologist
 ufologists
 ufology
@@ -72473,6 +72831,7 @@ unceasing
 unceasingly
 uncensored
 unceremonious
+unceremoniously
 uncertain
 uncertainly
 uncertainties
@@ -72569,6 +72928,7 @@ unconcern
 unconcerned
 unconcernedly
 unconditional
+unconditionally
 unconditioned
 unconfined
 unconfirmed
@@ -72584,6 +72944,7 @@ unconsciously
 unconsecrated
 unconsidered
 unconsolidated
+unconstitutional
 unconstrained
 unconsumed
 unconsummated
@@ -72794,6 +73155,7 @@ underplayed
 underplaying
 underplays
 underpopulated
+underprivileged
 underrate
 underrated
 underrates
@@ -73008,6 +73370,7 @@ unexpected
 unexpectedly
 unexpectedness
 unexpired
+unexplainable
 unexplained
 unexploited
 unexplored
@@ -73285,6 +73648,7 @@ unintelligible
 unintelligibly
 unintended
 unintentional
+unintentionally
 uninterested
 uninteresting
 uninterpreted
@@ -73584,6 +73948,7 @@ unpractical
 unpracticed
 unpractised
 unprecedented
+unpredictability
 unpredictable
 unpredictably
 unprejudiced
@@ -74309,11 +74674,13 @@ usurpers
 usurping
 usurps
 usury
+ute
 utensil
 utensils
 uteri
 uterine
 uterus
+utes
 utilisable
 utilisation
 utilise
@@ -74693,6 +75060,8 @@ velds
 vellum
 velocipede
 velocipedes
+velociraptor
+velociraptors
 velocities
 velocity
 velodrome
@@ -74773,6 +75142,7 @@ veracious
 veraciously
 veracity
 veranda
+verandah
 verandas
 verb
 verbal
@@ -75011,6 +75381,8 @@ victualing
 victualled
 victualling
 victuals
+vicuna
+vicunas
 videlicet
 video
 videocassette
@@ -75327,6 +75699,7 @@ vixenishly
 vixens
 vizier
 viziers
+vlog
 vocable
 vocables
 vocabularies
@@ -76198,6 +76571,8 @@ webmaster
 webmasters
 webmistress
 webmistresses
+webpage
+webpages
 webs
 website
 websites
@@ -76319,6 +76694,7 @@ welds
 welfare
 welkin
 well
+wellbeing
 welled
 wellhead
 wellheads
@@ -76390,6 +76766,8 @@ wetlands
 wetly
 wetness
 wets
+wetsuit
+wetsuits
 wetter
 wetters
 wettest
@@ -76615,6 +76993,8 @@ whispering
 whispers
 whist
 whistle
+whistleblower
+whistleblowers
 whistled
 whistler
 whistlers
@@ -76791,6 +77171,7 @@ wienies
 wife
 wifeless
 wifely
+wifi
 wig
 wigeon
 wigged
@@ -76982,6 +77363,7 @@ wingers
 winging
 wingless
 winglike
+wingman
 wingnut
 wingnuts
 wings
@@ -77044,6 +77426,7 @@ wintry
 winy
 wipe
 wiped
+wipeout
 wiper
 wipers
 wipes
@@ -77257,6 +77640,8 @@ wonks
 wonky
 wont
 wonted
+wonton
+wontons
 woo
 wood
 woodbine
@@ -77689,6 +78074,7 @@ yak
 yakked
 yakking
 yaks
+yakuza
 yam
 yammer
 yammered
@@ -77836,6 +78222,8 @@ yodellers
 yodelling
 yodels
 yoga
+yoghurt
+yoghurts
 yogi
 yogic
 yogis
