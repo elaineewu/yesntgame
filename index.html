@@ -253,6 +253,9 @@ function village(cx,B,w,h,sky,t){
  const keep=[tgt,S.shut];tgt=-1;S.shut=[0,0,0,0,0,0];for(let k=-4;k<10;k++)tree(X((k+.5)*84),B+1,k%2);
  TP.forEach((i,k)=>{const x=X(k*84);if(x<-70||x>w+70)return;o.save();o.translate(x-Math.round(bx(i)),B-(i<3?90:188));shop(i,!day);o.restore()});[tgt,S.shut]=keep;return X}
 const LINE=["An apple fell on a man.","An apple attacked a man.","The apple is still out there.","The bakery is hiding it."],BK=SX(4),BA=SX(0);
+// One short scene per shopkeeper, left to right along the street: [shop, caption, what they say]
+const MEET=[[2,"Fitz sells fish. He disagrees with everyone.","No, it isn't."],[3,"Otis sells hats. Nothing has ever impressed him.","Hm."],[0,"Mabel bakes bread, and hears everything.","You didn't hear it from me."],[4,"Pru runs the bank. She worries about it all day.","Did I lock the vault?"],[5,"Walt sells cheese. He has named every single one.","This one's Kevin."],[1,"Bram fixes clocks. He is always late.","Sorry! Sorry."]].map(([i,cap,q],k,A)=>({d:3.1,z:1,cut:1,cap:[[0,cap]],snd:[[.9,snd(()=>babble(KEEP[i],4))]],
+  cam:t=>{const a=k?SX(A[k-1][0]):SX(4);return[a+(SX(i)-a)*ease(t/.8),"day",0]},say:t=>t>.9?[q,SX(i),24]:0,draw(X,B,t){for(const [j,,] of A)man(o,KEEP[j],X(SX(j)),B+24,j==i&&t>2.2?-1:1,0,t,j==i&&t>.9?(i==4?-.5:.5):0);goat(X(SX(i)+58-t*4),B+40,-1)}}));
 const TALE=[
  {d:5,z:0,cap:[[.8,"This is Tiny Town."],[2.6,"Eight people, six shops, one goat."]],snd:[[.8,()=>play("morning")]],
   cam:t=>[BK-30,"night",(1-ease(t/3.4))*1.15],draw(X,B,t){[0,2,3,4,7].forEach((i,k)=>man(o,i,X(BK-150+k*62+Math.sin(t*.5+k)*14),B+14+k%2*14,Math.cos(t*.5+k)>0?1:-1,1,t,0));goat(X(BK-10),B+38,1)}},
@@ -267,6 +270,7 @@ const TALE=[
   cam:()=>[BA,"day",0],line:1,draw(X,B,t,w){const k=Math.min(3,(t-.3)/2.3|0);[0,4,5,3].forEach((i,j)=>man(o,i,X(BA+(j-1.5)*w*.24),B+24,j>k?-1:j==3?-1:1,j==k,t,j<=k?-.5:0));goat(X(BA+w*.05),B+42,1)}},
  {d:5.6,z:1,cap:[[.2,"The goat kept eating the news."],[2.8,"So the shopkeepers stopped taking anyone's word for it."]],snd:[[1,crunch],[2.5,crunch],[4,crunch]],
   cam:()=>[BK+20,"day",0],draw(X,B,t){const k=Math.floor(t/1.5),f=t/1.5-k,xs=[-20,46,6,52],a=xs[(k+3)%4],b=xs[k%4],p=ease(f/.6);if(f<.68)news(X(BK+b+8),B+28-(1-Math.min(1,f/.55)**2)*100,1);goat(X(BK+a+(b-a)*p),B+30,b>=a?1:-1,f>.6&&(t*10|0)%2);if(f>.62)for(let i=0;i<5;i++)R("#fffdf6",X(BK+b+4+i*4),B+20+((t*40+i*5)%12),2,1)}},
+ ...MEET,
  {d:6.6,z:0,cap:[[.4,"That's where you come in."],[3,"Each shopkeeper only takes certain words now. Crack the rule."]],snd:[[.4,()=>play("goal")]],
   cam:()=>[BK,"dusk",0],draw(X,B,t,w){const a=ease(t/2.6);you(X(BK-w*.55+a*w*.27),B+28,a<1,t);[0,4,5,3,2].forEach((i,k)=>man(o,i,X(BK+w*(.02+k*.1)),B+16+k%2*12,-1,0,t,a>.7?.5:0))}},
  {d:5,z:1,cap:[[.2,"And if you can't?"],[1.9,"Well. Somebody has to take the blame."]],snd:[[3.4,()=>play("goat")]],
@@ -282,7 +286,7 @@ function tale(dt){
  const k2=el.getContext("2d"),d=z*rt;k2.imageSmoothingEnabled=false;k2.drawImage(off,0,0,w*d,h*d);const fs=cw<600?15:19;
  if(T.say){const a=T.say(t);if(a)bubble(k2,a[0],X(a[1]),B+a[2]-26,d,rt,fs,230,pw)}
  if(T.line){const k=calm.matches?3:Math.min(3,Math.max(0,(t-.3)/2.3|0));for(let i=cw<900?k:0;i<=k;i++)bubble(k2,LINE[i],X(BA+(i-1.5)*w*.24),B-4,d,rt,fs,cw<900?230:cw*.2,pw)}
- if(!calm.matches){const f=Math.max(0,1-t/.35,ST.n<TALE.length-1?1-(T.d-t)/.3:0);if(f>0){k2.fillStyle=`rgba(43,23,64,${Math.min(1,f)})`;k2.fillRect(0,0,pw,ph)}}}
+ if(!calm.matches){const f=Math.max(0,T.cut&&TALE[ST.n-1].cut?0:1-t/.35,ST.n<TALE.length-1&&!(T.cut&&TALE[ST.n+1].cut)?1-(T.d-t)/.3:0);if(f>0){k2.fillStyle=`rgba(43,23,64,${Math.min(1,f)})`;k2.fillRect(0,0,pw,ph)}}}
 $("mTale").onclick=story;$("dtale").onclick=()=>{$("dhelp").close();story()};$("sskip").onclick=()=>$("story").close();$("snext").onclick=$("sv").onclick=()=>{if(!ST.end)sgo(ST.n+1)};$("sagain").onclick=()=>{sgo(0);$("snext").focus()};
 $("splay").onclick=()=>{$("story").close();if(!$("daily").open)openDaily()};// Title screen: neighbours bring Otis words. (His rule here is never explained. Try reading them backwards.)
 const SHOW=[["STRAW",1],["GRASS",0],["DRAWER",1],["SHELF",0],["STRESSED",1],["CALM",0],["PARTS",1],["PIECES",0]];
