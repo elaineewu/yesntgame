@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
         const [[won, lost]] = await redis([["HMGET", "yesnt:" + n, "won", "lost"]]);
         const all = +won + +lost;
         res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30");
-        return res.status(200).json({ pct: all >= 5 ? Math.round(+won / all * 100) : null });
+        return res.status(200).json({ pct: all >= 5 ? Math.round(+won / all * 1000) / 10 : null });
       }
       const ns = [];
       for (let n = now + 1; n > 0 && ns.length < 60; n--) ns.push(n);
