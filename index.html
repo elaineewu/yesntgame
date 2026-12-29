@@ -422,10 +422,11 @@ function menu(){$("mDaily").textContent=dailyLabel();if(!$("intro").open)$("intr
 $("mDaily").onclick=openDaily;$("mHelp").onclick=()=>($("dhelp").showModal(),$("dhelp").scrollTop=0);$("intro").addEventListener("cancel",e=>e.preventDefault());
 let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;if($("story").open)tale(dt);else if($("daily").open)dscene(ts/1000);else home(ts/1000);requestAnimationFrame(loop)}
 // Archive: every rule before today's, by the player's own calendar
+let PC={};// share who cracked each past day
 function plist(){const t=dayNo(),P=pasts(),L=[];for(let n=t-1;n>0;n--){const s=sunday(n)?SUN[(n-8)/7%9]:0,w=s?[KEEP[s[0]],KEEP[s[3]]]:[KEEP[slot(n)[0]]],p=P[n]||{},li=document.createElement("li"),b=document.createElement("button"),mk=(g,x,c)=>{const e=document.createElement(g);e.textContent=x;if(c)e.className=c;return e},m=mk("span",w.map(i=>FOLK[i][0]).join(" and "));
- m.append(mk("small",new Date(EPOCH+(n-1)*864e5).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC",...n>300?{year:"numeric"}:{}})));b.append(mk("b",n),m,mk("em",p.fin==1?"Cracked":p.fin==2?"Got away":p.of?"Unfinished":"Play",p.fin==1?"won":p.fin==2?"lost":""));b.dataset.n=n;b.onclick=()=>{wake();openPast(n)};li.append(b);L.push(li)}
+ m.append(mk("small",new Date(EPOCH+(n-1)*864e5).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",timeZone:"UTC",...n>300?{year:"numeric"}:{}})));if(typeof PC[n]=="number")m.append(mk("small",(PC[n]%100?PC[n].toFixed(1):PC[n])+"% of people cracked it"));b.append(mk("b",n),m,mk("em",p.fin==1?"Cracked":p.fin==2?"Got away":p.of?"Unfinished":"Play",p.fin==1?"won":p.fin==2?"lost":""));b.dataset.n=n;b.onclick=()=>{wake();openPast(n)};li.append(b);L.push(li)}
  $("plist").replaceChildren(...L);$("pmsg").textContent=L.length?"Play any rule you missed. These don't change your streak.":"No past rules yet. Come back tomorrow."}
-$("mPast").hidden=!!FAKE;$("mPast").onclick=()=>{plist();$("past").showModal();$("past").scrollTop=0};$("pback").onclick=()=>$("past").close();
+$("mPast").hidden=!!FAKE;$("mPast").onclick=()=>{plist();$("past").showModal();$("past").scrollTop=0;fetch("/api/count?past=1").then(r=>r.json()).then(({pct})=>{if(!pct)return;PC=pct;const f=document.activeElement?.dataset?.n;plist();if(f)document.querySelector(`#plist [data-n="${f}"]`)?.focus()}).catch(()=>{})};$("pback").onclick=()=>$("past").close();
 $("daily").addEventListener("close",()=>{if($("past").open){const n=D0;plist();const b=document.querySelector(`#plist [data-n="${n}"]`);if(b)b.focus()}});
 menu();requestAnimationFrame(t=>{last=t;loop(t)});
 }

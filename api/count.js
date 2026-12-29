@@ -11,6 +11,8 @@ async function redis(cmds) {
   if (bad) throw new Error(bad.error);
   return out.map(x => x.result);
 }
+// The percentage who cracked a day, or null until five people have finished.
+const share = (won, lost) => +won + +lost >= 5 ? Math.round(+won / (+won + +lost) * 1000) / 10 : null;
 const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 
 module.exports = async (req, res) => {
@@ -25,9 +27,17 @@ module.exports = async (req, res) => {
         const n = +q;
         if (!int(n, 1, now + 1)) return res.status(400).end();
         const [[won, lost]] = await redis([["HMGET", "yesnt:" + n, "won", "lost"]]);
-        const all = +won + +lost;
         res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30");
-        return res.status(200).json({ pct: all >= 5 ? Math.round(+won / all * 1000) / 10 : null });
+        return res.status(200).json({ pct: share(won, lost) });
+      }
+      // ?past=1 gives the Archive that same share for every day so far, as { "1": 62.5, ... }.
+      if (new URL(req.url, "http://x").searchParams.has("past")) {
+        const all = Array.from({ length: Math.max(1, now + 1) }, (_, i) => i + 1);
+        const rows = await redis(all.map(n => ["HMGET", "yesnt:" + n, "won", "lost"]));
+        const pct = {};
+        rows.forEach(([w, l], i) => { const p = share(w, l); if (p !== null) pct[all[i]] = p; });
+        res.setHeader("Cache-Control", "public, max-age=0, s-maxage=60");
+        return res.status(200).json({ pct });
       }
       const ns = [];
       for (let n = now + 1; n > 0 && ns.length < 60; n--) ns.push(n);

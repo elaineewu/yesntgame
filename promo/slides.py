@@ -5,7 +5,7 @@ D=json.load(open(sys.argv[1]));name=sys.argv[1].split('/')[-1][:-5];K=D['keeper'
 fb=lambda n:base64.b64encode(open([x for x in glob.glob('/tmp/fo/**/*latin-wght-normal.woff2',recursive=True) if n in x and 'ext' not in x][0],'rb').read()).decode()
 GOAT=open('/home/claude/yesntgame/goat.svg').read().replace('<path fill="#ffcf4a" d="M0 0h16v16H0z"/>','')
 CSS=f'''@font-face{{font-family:PX;src:url(data:font/woff2;base64,{fb("pixelify")});font-weight:400 700}}@font-face{{font-family:FG;src:url(data:font/woff2;base64,{fb("figtree")});font-weight:300 900}}
-*{{box-sizing:border-box;margin:0}}body{{width:1080px;height:1350px;background:#ffcf4a;color:#2b1740;font-family:FG;position:relative;overflow:hidden}}
+*{{box-sizing:border-box;margin:0;font-variant-ligatures:none!important}}body{{width:1080px;height:1350px;background:#ffcf4a;color:#2b1740;font-family:FG;position:relative;overflow:hidden}}
 .top,.bot{{position:absolute;left:72px;right:72px;display:flex;justify-content:space-between;font:700 40px/1 PX}}.top{{top:64px}}.bot{{bottom:52px;color:#fff4d6;z-index:3}}
 .gr{{position:absolute;left:0;right:0;bottom:0;height:250px;background:#d3a472;border-top:26px solid #54723c}}.gr:after{{content:"";position:absolute;inset:auto 0 0;height:140px;background:#2b1740}}
 img{{image-rendering:pixelated;position:absolute;z-index:2}}
@@ -27,5 +27,5 @@ with sync_playwright() as p:
     G=lambda s:f'<div class=goat style="{s}">{GOAT}</div>'
     out(1,f'<h1>{D["hook"]}</h1>',0,ex=G('right:80px;bottom:112px;width:400px;transform:scaleX(-1)'))
     for i,(w,ok,q) in enumerate(D['words'],2):
-        out(i,f'<div class="w {"y" if ok else "n"}">{e(w)}</div><div class=b>{e(q)}</div>',1 if ok else 2,ex=f'<div style="position:absolute;right:72px;bottom:300px;font:700 210px/1 PX;color:{"#1f7a52" if ok else "#b3213a"}">{"yes" if ok else "no"}</div>')
+        out(i,f'<div class="w {"y" if ok else "n"}" style="font-size:{min(150,1180//len(w))}px">{e(w)}</div><div class=b>{e(q)}</div>',1 if ok else 2,ex=f'<div style="position:absolute;right:72px;bottom:300px;font:700 210px/1 PX;color:{"#1f7a52" if ok else "#b3213a"}">{"yes" if ok else "no"}</div>')
     out(n,f'<h1 style="top:180px;font-size:104px">{D["end"]}</h1><div class=sub style="top:350px">{D["cta"]}</div><div class=go style="top:540px">yesnt.org</div>',0,ex=G('right:80px;bottom:112px;width:400px;transform:scaleX(-1)'))

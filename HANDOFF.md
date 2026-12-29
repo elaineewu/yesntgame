@@ -15,7 +15,7 @@ This file and `promo/` are kept out of the website by `.vercelignore`. `README.m
 - Sundays pair two shopkeepers. Only one of the two rules may be easy.
 - No "town against shopkeeper" score: built, then removed.
 - Asked for options? Give options first and change nothing.
-- Archive plays change neither streaks nor stats. The crack percentage shows one decimal, once five people have finished.
+- Archive plays change neither streaks nor stats. The crack percentage shows one decimal, once five people have finished. The Archive shows it too, as a plain line under the date ("87.5% of people cracked it"). Difficulty labels, colors and tags were tried there and turned down.
 - Goat icon: whole body, yellow background, not just the head.
 
 ## TikTok (@yesnt.org), from Dec 28 2026
@@ -26,12 +26,14 @@ Three posts a day about the PREVIOUS day's rule, never today's, and never giving
 Voice: dry, lowercase captions, very few words, like Krillion's @youareoneinakrillion, in Yesn't's own look.
 
 Mabel (#2): all three made. Funny answers posted Dec 28. How to play and meme are for Dec 29.
-Next: Fitz (#3, Dec 29's rule), to post Dec 30.
+Fitz (#3): all three made, to post Dec 30, not before. Words used: fish, sorry, opinion, pants, underpants, nemesis, toilet, mermaid, crab, grandma, taxes, divorced, salmon, tuna, mom.
+Next: Pru (#4, Dec 30's rule), to post Dec 31.
+`promo/check.py` tests words against a day's real rule. Turn off joined letters in the pixel font (already done in the scripts), or "fish" reads as "Ash".
 
 ## Running the promo scripts
 They were written with fixed paths: this repo at `/home/claude/yesntgame`, output in `/home/claude/promo/daily`, `promo/server.js` copied to `/tmp/srv2.js`, and the fonts unpacked in `/tmp/fo`:
 `mkdir -p /tmp/fo && cd /tmp/fo && for f in figtree pixelify-sans; do npm pack @fontsource-variable/$f@6.0.0 --silent | xargs -I{} sh -c 'mkdir -p $(basename {} .tgz) && tar xzf {} -C $(basename {} .tgz)'; done`
-Needs Python Playwright. `howto.py` and `meme.py` are set to Mabel's day: change the date and the words for another shopkeeper. `promo/tests/` holds the checks used on the game.
+Needs Python Playwright. `howto.py` and `meme.py` are set to Fitz's day: change the date and the words for another shopkeeper. `promo/tests/` holds the checks used on the game.
 
 ## Ideas offered, not agreed
 A sample puzzle on the home screen (most people who open the game don't start), a link from results to Tiny Town, an "add to home screen" tip, a clean word list for classrooms.
