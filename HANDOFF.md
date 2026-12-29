@@ -1,0 +1,37 @@
+# Picking up Yesn't in a new chat
+
+This file and `promo/` are kept out of the website by `.vercelignore`. `README.md` covers the game itself.
+
+## Where things are
+- Yesn't: https://yesnt.org, this repo. Pushing to `main` puts it live in about 40 seconds. Stats: https://yesnt.org/stats.html
+- The old address yesntgame.vercel.app must stay connected and not be redirected in Vercel: the page itself moves a player's streak over.
+- Tiny Town: https://playtinytown.vercel.app, repo `elaineewu/tiny-town`. A separate game with a home-screen link to Yesn't.
+- `?me` leaves a browser out of the counts, `?notme` counts it again, `?sunday` previews a Sunday round.
+- #1 was Dec 27 2026. New puzzle at each player's own midnight. The nine-week weekday rotation repeats from #65 (Mar 1 2027), so fresh rules are wanted before then.
+- A monthly scheduled task (1st, 5:43 PM ET) reports the stats.
+
+## Choices already made
+- Never offer: "never uses the same letter twice", "exactly one vowel", "has a J, Q, X or Z", or one specific letter ("has a T"). Too easy or arbitrary.
+- Sundays pair two shopkeepers. Only one of the two rules may be easy.
+- No "town against shopkeeper" score: built, then removed.
+- Asked for options? Give options first and change nothing.
+- Archive plays change neither streaks nor stats. The crack percentage shows one decimal, once five people have finished.
+- Goat icon: whole body, yellow background, not just the head.
+
+## TikTok (@yesnt.org), from Dec 28 2026
+Three posts a day about the PREVIOUS day's rule, never today's, and never giving the rule away. Sound: the Wii U Mini song. Five hashtags at most: #dailygame #wordgame #krillion #brainteaser #yesnt
+1. Funny answers slides: `promo/slides.py posts/<name>.json` (keeper numbers: 0 Mabel, 1 Otis, 2 Pru, 3 Walt, 5 Fitz, 7 Bram). The words are ones we choose, not real players' answers, so don't call them that. Check each yes and no against the real rule.
+2. How to play slides with real game screens: `promo/howto.py`
+3. One-image meme with a real game line: `promo/meme.py`
+Voice: dry, lowercase captions, very few words, like Krillion's @youareoneinakrillion, in Yesn't's own look.
+
+Mabel (#2): all three made. Funny answers posted Dec 28. How to play and meme are for Dec 29.
+Next: Fitz (#3, Dec 29's rule), to post Dec 30.
+
+## Running the promo scripts
+They were written with fixed paths: this repo at `/home/claude/yesntgame`, output in `/home/claude/promo/daily`, `promo/server.js` copied to `/tmp/srv2.js`, and the fonts unpacked in `/tmp/fo`:
+`mkdir -p /tmp/fo && cd /tmp/fo && for f in figtree pixelify-sans; do npm pack @fontsource-variable/$f@6.0.0 --silent | xargs -I{} sh -c 'mkdir -p $(basename {} .tgz) && tar xzf {} -C $(basename {} .tgz)'; done`
+Needs Python Playwright. `howto.py` and `meme.py` are set to Mabel's day: change the date and the words for another shopkeeper. `promo/tests/` holds the checks used on the game.
+
+## Ideas offered, not agreed
+A sample puzzle on the home screen (most people who open the game don't start), a link from results to Tiny Town, an "add to home screen" tip, a clean word list for classrooms.
