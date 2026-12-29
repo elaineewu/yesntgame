@@ -62,6 +62,15 @@ main{max-width:1240px;margin:auto;padding:16px max(16px,2vw) 48px}
 <div id="dcols"><section><h3 id="dyh"></h3><ul id="dyes"></ul></section><section><h3 id="dnh"></h3><ul id="dno"></ul></section></div>
 <div id="dplay2"><form id="dform" autocomplete="off"><input id="din" maxlength="14" placeholder="Offer any word" aria-label="A word to offer" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="dgo">Offer</button></form><p id="dmsg" aria-live="polite"></p><div id="dact"><button id="dcrack">I know the rule</button><button id="dhint">Hint</button></div></div>
 <div id="dexam" hidden><p id="dexq"></p><p id="dask"></p><div><button id="dty">Yes</button><button id="dtn">No</button></div></div></div></dialog>
+<style>
+#dend{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#2b1740;color:#fff0cc;overflow:hidden auto}#dend.won{background:#ffd04f;color:#2b1740}
+#dend>div{min-height:100%;display:grid;align-content:center;justify-items:center;gap:14px;padding:28px 22px;text-align:center;box-sizing:border-box}
+#dend h2{font-size:clamp(56px,17vw,120px);line-height:.95;text-wrap:balance;outline:0}#dend p{font-size:20px;font-weight:600;max-width:24em;text-wrap:balance}
+#dends{display:flex;justify-content:center;width:min(100%,420px);border-radius:6px;background:linear-gradient(#0000 68%,#54723c 68% 73%,#d3a472 73%)}#dends canvas{height:clamp(150px,30dvh,260px);image-rendering:pixelated}
+#dendb{margin-top:8px;min-height:60px;padding:8px 34px;font-size:20px;background:#d3223a;color:#fff;border:3px solid #2b1740}#dendb:hover{background:#b81a30}#dend:not(.won) #dendb{border-color:#fff0cc}#dend:not(.won) :focus-visible{outline-color:#ffd04f}
+#dend h2,#dends{animation:pop .4s}
+</style>
+<dialog id="dend" aria-labelledby="dendh" aria-describedby="dendp"><div><div id="dends" aria-hidden="true"></div><h2 id="dendh"></h2><p id="dendp"></p><button id="dendb" autofocus></button></div></dialog>
 <dialog id="dhelp" aria-labelledby="dhh"><h2 id="dhh" tabindex="-1" autofocus style="outline:0">How to play</h2><p>Each day, one shopkeeper has a secret rule about words. <b>Work out the rule.</b></p>
 <p>You start with one word they like and one they refuse. Offer any word you want and see what they say. You get ten.</p>
 <p>When you think you know, tap <b>I know the rule</b>. They'll show you five new words, and you say which ones they'd take. Get all five right to win. You have two tries.</p>
@@ -308,7 +317,7 @@ function board(){$("dback").textContent=PAST?"Back":"Menu";seenN=DS.of.length;$(
 function dui(){
  const fin=over(),k=kn(),Y=[],N=[],put=(w,ok,nw)=>(ok?Y:N).push([w,nw]);let h=1;D.pr.slice(0,1).forEach(p=>{put(p[0],1);put(p[1],0)});
  DS.of.forEach((x,i)=>{const nw=i>=seenN;if(x=="?"){const p=D.pr[h++];put(p[0],1,nw);put(p[1],0,nw)}else put(x,D.f(x),nw)});seenN=DS.of.length;
- $("dt").textContent="Yesn't #"+D.n;const T=D.two;$("djob").textContent=T?fin?`${k}, Sunday special`:`Sunday special! ${k} are sharing a shop, and a word has to please them both. What are their two rules?`:fin?`${k} at ${SH[D.t].s}`:`${k} at ${SH[D.t].s} has a secret rule about words. What is it?`;$("dyh").textContent=T?"Both like":k+" likes";$("dnh").textContent=T?"Refused by":k+" refuses";
+ $("dt").textContent="Yesn't #"+D.n;const T=D.two;$("djob").textContent=T?fin?DS.fin==1?`You cracked ${k}`:`${k} kept their secrets`:`Sunday special! ${k} are sharing a shop, and a word has to please them both. What are their two rules?`:fin?DS.fin==1?`You cracked ${k}'s rule`:`${k} kept the secret`:`${k} at ${SH[D.t].s} has a secret rule about words. What is it?`;$("dyh").textContent=T?"Both like":k+" likes";$("dnh").textContent=T?"Refused by":k+" refuses";
  for(const [id,L] of [["dyes",Y],["dno",N]])$(id).replaceChildren(...L.map(([w,nw])=>{const l=document.createElement("li");l.textContent=w.toUpperCase();if(nw)l.className="new";if(T&&id=="dno"){const [a,b]=who(w),e=document.createElement("small");e.textContent=a?FOLK[T.p][0]:b?FOLK[D.p][0]:"both";l.append(e)}return l}));
  const ex=!fin&&!!DS.xa;$("dplay2").hidden=fin||ex;$("dexam").hidden=!ex;$("dgo").disabled=$("din").disabled=left()<1;$("din").placeholder=left()<1?"No offers left":left()==1?"Last word":`Offer any word (${left()} left)`;$("dhint").disabled=nh()>2;$("dhint").textContent=nh()>2?"No more hints":"Hint";$("dcrack").textContent=DS.xi?"Last try: I know it":T?"I know both rules":"I know the rule";
  if(ex){const i=DS.xa.length;$("dexq").textContent=`Word ${i+1} of 5. Would ${T?"they both":k} take it?`;$("dask").textContent=D.ex[DS.xi][i].toUpperCase()}
@@ -321,8 +330,13 @@ function offer(){
 function exam(){if(over()||DS.xa)return;DS.xa=[];dsave();count({});dui();$("dask").scrollIntoView({block:"nearest"});play("rush")}
 function reply(v){
  if(!DS.xa||over())return;DS.xa.push(v?1:0);const E=D.ex[DS.xi],n=DS.xa.length;if(n<5){dsave();dui();if(!muted&&ac)try{tone(520+n*60,0,.08,.04)}catch(e){}return}
- const ok=E.filter((w,i)=>!!D.f(w)==!!DS.xa[i]).length;DS.xa=null;DS.xi++;if(ok==5)return finish(1);if(DS.xi>1)return finish(2);dsave();dui();$("dmsg").textContent=`${kn()} agree${D.two?"":"s"} with ${ok} of your 5 answers. You have one more try.`;play("shut")}
-function finish(f){DS.fin=f;const st=PAST?{}:DS.st;st.p++;if(f==1){st.w++;st.s=st.lw==D.n-1?st.s+1:1;st.lw=D.n;st.m=Math.max(st.m,st.s)}else st.s=0;dsave();count({end:f==1?"won":"lost",words:used(),hints:nh(),tries:DS.xi});dui();play(f==1?"won":"goat");$("daily").scrollTo({top:0,behavior:"smooth"})}
+ const ok=E.filter((w,i)=>!!D.f(w)==!!DS.xa[i]).length;DS.xa=null;DS.xi++;if(ok==5)return finish(1,5);if(DS.xi>1)return finish(2,ok);dsave();dui();$("dmsg").textContent=`${kn()} agree${D.two?"":"s"} with ${ok} of your 5 answers. You have one more try.`;reveal(0,ok);play("shut")}
+// The full-screen moment after the fifth answer: f is 1 won, 2 lost, 0 wrong with a try left.
+function reveal(f,ok){const T=D.two,k=kn(),E=$("dend");E.className=f==1?"won":"";$("dendh").textContent=f==1?"Cracked it!":f?"Not this time.":"Not quite.";
+ $("dendp").textContent=f==1?`You got all 5 right. ${T?"Both secrets are":k+"'s secret is"} out.`:f?`You got ${ok} of 5 right, and that was your last try. ${k} kept ${T?"their secrets":"the secret"}.`:`You got ${ok} of 5 right. You have one more try.`;$("dendb").textContent=f?T?"See the rules":"See the rule":"Keep going";
+ $("dends").replaceChildren(...(T?[D.p,T.p]:[D.p]).map(p=>{const c=document.createElement("canvas");c.width=28;c.height=40;man(c.getContext("2d"),p,14,38,1,0,0,f==1?.5:-.5);return c}));E.showModal();E.scrollTop=0;endT=performance.now()}
+let endT=0;$("dendb").onclick=()=>{if(performance.now()-endT>400)$("dend").close()};// a stray extra tap shouldn't skip it
+function finish(f,ok){DS.fin=f;const st=PAST?{}:DS.st;st.p++;if(f==1){st.w++;st.s=st.lw==D.n-1?st.s+1:1;st.lw=D.n;st.m=Math.max(st.m,st.s)}else st.s=0;dsave();count({end:f==1?"won":"lost",words:used(),hints:nh(),tries:DS.xi});dui();$("daily").scrollTo({top:0});reveal(f,ok);play(f==1?"won":"goat")}
 const cnt=()=>{const n=used(),h=nh();return (n==1?"1 word":n+" words")+(h?h==1?" and 1 hint":` and ${h} hints`:"")};
 function shareText(){const m=DS.of.map(x=>x=="?"?"\u{1F4A1}":D.f(x)?"\u{1F7E2}":"\u{1F534}").join("");return `Yesn't #${D.n}${PAST?" (archive)":""} ${D.two?"Sunday special "+ICON[D.t]+ICON[D.two.t]:ICON[D.t]}\n${D.pr[0][0].toUpperCase()} yes, ${D.pr[0][1].toUpperCase()} no\n${m?m+"\n":""}${DS.fin==1?`Cracked ${D.two?"both rules":kn()+"'s rule"} in ${cnt()}`:`\u{1F410} ${kn()} kept ${D.two?"their secrets":"the secret"}`}\n${/^http/.test(location.origin)?location.origin:"https://yesnt.org"}`}
 function result(fin){

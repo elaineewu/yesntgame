@@ -15,6 +15,7 @@ This file and `promo/` are kept out of the website by `.vercelignore`. `README.m
 - Sundays pair two shopkeepers. Only one of the two rules may be easy.
 - No "town against shopkeeper" score: built, then removed.
 - Asked for options? Give options first and change nothing.
+- After the fifth answer a full-screen result (`reveal` in `index.html`) says won, lost or one more try, before the newspaper page.
 - Archive plays change neither streaks nor stats. The crack percentage shows one decimal, once five people have finished. The Archive shows it too, as a plain line under the date ("87.5% of people cracked it"). Difficulty labels, colors and tags were tried there and turned down.
 - Goat icon: whole body, yellow background, not just the head.
 
