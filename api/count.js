@@ -19,6 +19,16 @@ module.exports = async (req, res) => {
   try {
     if (req.method === "GET") {
       if (!base || !token) return res.status(200).json({ ready: false, days: [] });
+      // ?n=3 gives players just the share who cracked that day, once enough have finished for it to mean something.
+      const q = new URL(req.url, "http://x").searchParams.get("n");
+      if (q !== null) {
+        const n = +q;
+        if (!int(n, 1, now + 1)) return res.status(400).end();
+        const [[won, lost]] = await redis([["HMGET", "yesnt:" + n, "won", "lost"]]);
+        const all = +won + +lost;
+        res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30");
+        return res.status(200).json({ pct: all >= 5 ? Math.round(+won / all * 100) : null });
+      }
       const ns = [];
       for (let n = now + 1; n > 0 && ns.length < 60; n--) ns.push(n);
       const rows = await redis(ns.map(n => ["HGETALL", "yesnt:" + n]));
