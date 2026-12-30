@@ -6,7 +6,7 @@ This file and `promo/` are kept out of the website by `.vercelignore`. `README.m
 - Yesn't: https://yesnt.org, this repo. Pushing to `main` puts it live in about 40 seconds. Stats: https://yesnt.org/stats.html
 - The old address yesntgame.vercel.app must stay connected and not be redirected in Vercel: the page itself moves a player's streak over.
 - Tiny Town: https://playtinytown.vercel.app, repo `elaineewu/tiny-town`. A separate game with a home-screen link to Yesn't.
-- `?me` leaves a browser out of the counts, `?notme` counts it again, `?sunday` previews a Sunday round.
+- `?me` leaves a browser out of the counts, `?notme` counts it again, `?sunday` previews a Sunday round. `?practice` replays today as often as you like (refresh to start over), `?practice=2` a past day; neither is counted or saved.
 - #1 was Dec 27 2026. New puzzle at each player's own midnight. The nine-week weekday rotation repeats from #65 (Mar 1 2027), so fresh rules are wanted before then.
 - A monthly scheduled task (1st, 5:43 PM ET) reports the stats.
 

@@ -193,7 +193,7 @@ const SUN=[
 [1,"are six letters or longer",w=>w.length>5,3,"have a first letter that comes before their last letter in the alphabet",w=>w[0]<w.at(-1),"animal/ant garden/orange captain/cat flower/river","farmer basket dolphin kitchen elephant","dog fish purple window school"],
 [5,"start with a letter from N to Z",rx(/^[n-z]/),0,"use a letter more than once, but never twice in a row",w=>/(.).*\1/.test(w)&&!/(.)\1/.test(w),"potato/elephant window/spoon river/snake tomato/banana","station people surprise visitor restaurant","music church garage yellow sun"]];
 const sunday=n=>n>7&&n%7==1;
-let FAKE=0;// ?sunday previews a Sunday special without touching saves or counts
+let FAKE=0,SPEC=0;// ?sunday previews a Sunday special and ?practice replays today (or ?practice=2 a past day), fresh on every load, without touching saves or counts
 function dayNo(d=new Date()){return FAKE||Math.max(1,Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5)+1)}
 function rng(a){a=Math.imul(a^0x9e3779b9,0x85ebca6b)>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function mix(a,f){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -203,7 +203,7 @@ const SHOPS="024351 413520 034215 521403 412530 531204 203145 145023 023415".spl
 // Day 1 was a Sunday with an ordinary rule (animals). Day 2 had a rule that has since been retired as too easy.
 const DAY2=["have a double letter",rx(/(.)\1/),"coffee/tea puppy/dog hill/mountain summer/winter","kitten apple moon street balloon","cat orange planet road kite"];
 function slot(n){if(n==2)return[0,DAY2];if(n<2)return[3,TALES[24]];const w=Math.floor((n-2)/7)%SHOPS.length,d=(n-2)%7;return[+SHOPS[w][d],TALES[w*6+d]]}
-function puzzle(n){const s=sunday(n)?SUN[FAKE?9:(n-8)/7%9]:0,o=s?0:slot(n),[t,rule,g,prs,y,no]=s?[s[0],s[1],w=>s[2](w)&&s[5](w),...s.slice(6)]:[o[0],...o[1]],yes=new Set([...spl(prs).map(x=>x.split("/")[0]),...spl(y)]),f=w=>yes.has(w)||!!g(w),dict=/isw/.test(g),q=rng(n),Y=mix(spl(y),q),N=mix(spl(no),q),a=q()<.5?2:3;return{n,t,p:KEEP[t],rule,f,dict,two:s?{t:s[3],p:KEEP[s[3]],rule:s[4],f:[s[2],s[5]]}:null,pr:spl(prs).map(x=>x.split("/")),ex:[mix([...Y.slice(0,a),...N.slice(0,5-a)],q),mix([...Y.slice(a),...N.slice(5-a)],q)]}}
+function puzzle(n){const s=sunday(n)?SUN[SPEC?9:(n-8)/7%9]:0,o=s?0:slot(n),[t,rule,g,prs,y,no]=s?[s[0],s[1],w=>s[2](w)&&s[5](w),...s.slice(6)]:[o[0],...o[1]],yes=new Set([...spl(prs).map(x=>x.split("/")[0]),...spl(y)]),f=w=>yes.has(w)||!!g(w),dict=/isw/.test(g),q=rng(n),Y=mix(spl(y),q),N=mix(spl(no),q),a=q()<.5?2:3;return{n,t,p:KEEP[t],rule,f,dict,two:s?{t:s[3],p:KEEP[s[3]],rule:s[4],f:[s[2],s[5]]}:null,pr:spl(prs).map(x=>x.split("/")),ex:[mix([...Y.slice(0,a),...N.slice(0,5-a)],q),mix([...Y.slice(a),...N.slice(5-a)],q)]}}
 /*YAD*/
 const $=i=>document.getElementById(i),off=document.createElement("canvas"),o=off.getContext("2d");
 const R=(k,x,y,w,h)=>{o.fillStyle=k;o.fillRect(Math.round(x),Math.round(y),w,h)};
@@ -284,7 +284,7 @@ let sn=0;const line=(k,w="",p=D.p)=>{const L=SAY[p][k],x=Array.isArray(L)?L[(sn+
 // On Sundays both shopkeepers answer, so you always know who said no.
 const who=w=>D.two?D.two.f.map(f=>!!f(w)):[!!D.f(w)];
 function verdict(w){if(!D.two)return line(D.f(w)?"y":"n",w);const [a,b]=who(w),i=a==b?used()%2:a?1:0,P=[D.p,D.two.p],n=j=>FOLK[P[j]][0];return `${n(i)}: "${line(a&&b?"y":"n",w,P[i])}" ${n(1-i)} ${a&&b?"says yes too.":a==b?"says no too.":"would have taken it."}`}
-const KEY=/[?&]sunday\b/.test(location.search)?(FAKE=71,"yesntpreview"):"yesnt";if(FAKE)try{localStorage.removeItem(KEY)}catch(e){}
+{const q=location.search,m=/[?&]practice(?:=(\d+))?\b/.exec(q),t=dayNo();if(/[?&]sunday\b/.test(q))FAKE=71,SPEC=1;else if(m)FAKE=Math.min(t,+m[1]||t)}const KEY=FAKE?"yesntpreview":"yesnt";if(FAKE)try{localStorage.removeItem(KEY)}catch(e){}
 // of: words offered, "?" for a hint. xi: exam tries used. xa: answers in the exam under way
 function dload(){let o;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}return o&&o.st?o:{n:0,of:[],xi:0,xa:null,fin:0,st:{p:0,w:0,s:0,m:0,lw:0}}}
 // The archive keeps every earlier day by number, whether it was played on the day or later. PAST is the archived day being played, or 0 for today's.
