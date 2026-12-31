@@ -349,7 +349,7 @@ let endT=0;$("dendb").onclick=()=>{if(performance.now()-endT>400)$("dend").close
 function finish(f,ok){DS.fin=f;const st=PAST?{}:DS.st;st.p++;if(f==1){st.w++;st.s=st.lw==D.n-1?st.s+1:1;st.lw=D.n;st.m=Math.max(st.m,st.s)}else st.s=0;dsave();count({end:f==1?"won":"lost",words:used(),hints:nh(),tries:DS.xi});dui();$("daily").scrollTo({top:0});reveal(f,ok);play(f==1?"won":"goat")}
 const cnt=()=>{const n=used(),h=nh();return (n==1?"1 word":n+" words")+(h?h==1?" and 1 hint":` and ${h} hints`:"")};
 // What people paste: the score as the name, each offer as a green or red dot, never the words themselves
-function shareText(){const ok=DS.fin==1,m=DS.of.map(x=>x=="?"?"\u{1F4A1}":D.f(x)?"\u{1F7E2}":"\u{1F534}").join("");return `Yesn't #${D.n}${PAST?" (archive)":""}: cracked${ok?"":"n't"}${ok?" in "+cnt():" \u{1F410}"}\n${D.two?"Sunday special: they":kn()} like${D.two?"":"s"} ${D.pr[0][0].toUpperCase()} but not ${D.pr[0][1].toUpperCase()}\n${m?m+"\n":""}${/yesnt\.org$/.test(location.host)?location.origin:"https://yesnt.org"}`}
+function shareText(){const ok=DS.fin==1,m=DS.of.map(x=>x=="?"?"\u{1F4A1}":D.f(x)?"\u{1F7E2}":"\u{1F534}").join("");return `Yesn't #${D.n}${PAST?" (archive)":""}: cracked${ok?"":"n't"}${ok?" in "+cnt():" \u{1F410}"}\n${m?m+"\n":""}${/yesnt\.org$/.test(location.host)?location.origin:"https://yesnt.org"}`}
 function result(fin){
  const R0=$("dres");R0.hidden=!fin;if(!fin||R0.children.length)return;$("dmsg").textContent="";
  const st=DS.st,k=kn(),n=DS.of.length,mk=(t,x,id)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(id)e.id=id;return e},m=mk("div","The Tiny Times"),ok=DS.fin==1,rk=mk("p",rank(ok?n<3?0:n<6?1:n<9?2:3:4,k));m.className="mast";rk.className="rank";
