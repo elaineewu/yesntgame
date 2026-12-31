@@ -15,6 +15,8 @@ This file and `promo/` are kept out of the website by `.vercelignore`. `README.m
 - Sundays pair two shopkeepers. Only one of the two rules may be easy.
 - No "town against shopkeeper" score: built, then removed.
 - Asked for options? Give options first and change nothing.
+- Refused words get a yellow "n't" sticker (`nt` in `index.html`). In the final quiz all five words show at once and the player taps to stick n't on the ones the shopkeeper would refuse (`quiz`). A loss says "crackedn't". The date shows under the day number. Elaine chose this on Dec 30 over full redesigns: keep the pixel town and the goat.
+- `promo/howto.py` still clicks the old one-word quiz, so check its last slides before the next how-to post.
 - After the fifth answer a full-screen result (`reveal` in `index.html`) says won, lost or one more try, before the newspaper page.
 - Archive plays change neither streaks nor stats. The crack percentage shows one decimal, once five people have finished. The Archive shows it too, as a plain line under the date ("87.5% of people cracked it"). Difficulty labels, colors and tags were tried there and turned down.
 - Goat icon: whole body, yellow background, not just the head.
